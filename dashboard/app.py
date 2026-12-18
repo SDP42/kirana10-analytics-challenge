@@ -41,6 +41,11 @@ def lakh(x):
     return f"{'−' if x < 0 else ''}₹{abs(x) / 1e5:,.1f} L"
 
 
+def rupee(x, nd=2):
+    """Signed rupee amount with the minus sign before the ₹ symbol."""
+    return f"{'−' if x < 0 else ''}₹{abs(x):,.{nd}f}"
+
+
 def base_layout(fig, h=340, **kw):
     layout = dict(
         height=h,
@@ -123,8 +128,9 @@ c3.metric(
 )
 c4.metric(
     "Nov CM per order",
-    f"₹{cm_per_order['2026-11']:.2f}",
-    f"{cm_per_order['2026-11'] - cm_per_order['2026-09']:+.2f} ₹ vs Sep",
+    rupee(cm_per_order["2026-11"]),
+    f"{'-' if cm_per_order['2026-11'] < cm_per_order['2026-09'] else '+'}₹"
+    f"{abs(cm_per_order['2026-11'] - cm_per_order['2026-09']):.2f} vs Sep",
     delta_color="normal",
 )
 c5.metric("Nov total CM", lakh(k.loc["2026-11", "cm"]))
@@ -151,11 +157,11 @@ with tabs[0]:
     )
     x = [MONTH_NAME[m] for m in rec.index]
     fig = go.Figure()
-    fig.add_bar(x=x, y=rec.dashboard_gmv, name="BI dashboard GMV", marker_color=LIGHT)
-    fig.add_bar(x=x, y=rec.clean_delivered_gmv, name="Clean delivered GMV", marker_color=BLUE)
-    fig.add_scatter(x=x, y=rec.net_revenue, name="Net revenue", line=dict(color=ORANGE, width=3))
-    fig.update_traces(hovertemplate="₹%{y:,.0f}")
-    st.plotly_chart(base_layout(fig, yaxis_title="₹"), use_container_width=True)
+    fig.add_bar(x=x, y=rec.dashboard_gmv / 1e7, name="BI dashboard GMV", marker_color=LIGHT)
+    fig.add_bar(x=x, y=rec.clean_delivered_gmv / 1e7, name="Clean delivered GMV", marker_color=BLUE)
+    fig.add_scatter(x=x, y=rec.net_revenue / 1e7, name="Net revenue", line=dict(color=ORANGE, width=3))
+    fig.update_traces(hovertemplate="₹%{y:.3f} Cr")
+    st.plotly_chart(base_layout(fig, yaxis_title="₹ crore"), use_container_width=True)
     t = rec[
         [
             "dashboard_gmv",
@@ -170,17 +176,48 @@ with tabs[0]:
         ]
     ].copy()
     t.index = x
-    st.dataframe(t.style.format("{:,.0f}"), use_container_width=True)
+    money = [
+        "dashboard_gmv",
+        "less_duplicates",
+        "less_test_orders",
+        "less_cancelled",
+        "clean_delivered_gmv",
+        "net_revenue",
+        "total_cm",
+    ]
+    t[money] = t[money] / 1e5
+    t = t.rename(
+        columns={
+            "dashboard_gmv": "Dashboard GMV (₹ L)",
+            "less_duplicates": "Duplicates (₹ L)",
+            "less_test_orders": "Test orders (₹ L)",
+            "less_cancelled": "Cancelled (₹ L)",
+            "clean_delivered_gmv": "Clean GMV (₹ L)",
+            "dashboard_orders": "Dashboard orders",
+            "clean_delivered_orders": "Clean orders",
+            "net_revenue": "Net revenue (₹ L)",
+            "total_cm": "Total CM (₹ L)",
+        }
+    )
+    st.dataframe(
+        t.style.format(
+            {c: "{:,.1f}" for c in t.columns if "₹" in c}
+            | {"Dashboard orders": "{:,.0f}", "Clean orders": "{:,.0f}"}
+        ),
+        use_container_width=True,
+    )
     fig = go.Figure(
         go.Bar(
             x=[MONTH_NAME[m] for m in months],
-            y=k.cm,
+            y=k.cm / 1e5,
             marker_color=[BLUE if v >= 0 else RED for v in k.cm],
-            hovertemplate="₹%{y:,.0f}",
+            hovertemplate="₹%{y:,.1f} lakh<extra></extra>",
         )
     )
     st.plotly_chart(
-        base_layout(fig, 280, title="Total contribution margin by month (selected cities)"),
+        base_layout(
+            fig, 280, title="Total contribution margin by month (selected cities)", yaxis_title="₹ lakh"
+        ),
         use_container_width=True,
     )
 
@@ -206,7 +243,20 @@ with tabs[1]:
         )
     )
     st.plotly_chart(
-        base_layout(fig, 430, yaxis_title="₹ per delivered order", hovermode="closest"),
+        base_layout(
+            fig,
+            470,
+            yaxis_title="₹ per delivered order",
+            hovermode="closest",
+            margin=dict(l=10, r=10, t=40, b=110),
+        )
+        .update_traces(textposition="outside", cliponaxis=False)
+        .update_yaxes(
+            range=[
+                min(0, s0, s1, *(s0 + sum(r[1] for r in rows[: i + 1]) for i in range(len(rows)))) - 18,
+                max(0, s0, s1, *(s0 + sum(r[1] for r in rows[: i + 1]) for i in range(len(rows)))) + 12,
+            ]
+        ),
         use_container_width=True,
     )
     st.caption(
@@ -224,7 +274,7 @@ with tabs[2]:
     st.subheader("FEST50 splits baskets; it does not add demand")
     c = st.columns(4)
     c[0].metric("FEST50 discount Oct–Nov", lakh(fm["discount_oct_nov"]))
-    c[1].metric("CM per FEST50 order", f"₹{fm['cm_per_fest_order']:.2f}")
+    c[1].metric("CM per FEST50 order", rupee(fm["cm_per_fest_order"]))
     c[2].metric("Orders by existing customers", f"{fm['existing_share']:.1%}")
     c[3].metric(
         "Baskets at ₹299–349",
@@ -255,11 +305,15 @@ with tabs[2]:
     sh = f.groupby("order_month")[["fest_orders", "orders", "disc_fest"]].sum().reindex(months)
     fig = go.Figure(
         go.Bar(
-            x=[MONTH_NAME[m] for m in months], y=sh.disc_fest, marker_color=ORANGE, hovertemplate="₹%{y:,.0f}"
+            x=[MONTH_NAME[m] for m in months],
+            y=sh.disc_fest / 1e5,
+            marker_color=ORANGE,
+            hovertemplate="₹%{y:,.1f} lakh<extra></extra>",
         )
     )
     st.plotly_chart(
-        base_layout(fig, 260, title="FEST50 discount given, selected cities (₹)"), use_container_width=True
+        base_layout(fig, 260, title="FEST50 discount given, selected cities (₹ lakh)"),
+        use_container_width=True,
     )
 
 # ------------------------------------------------------------------ 4
@@ -312,10 +366,12 @@ with tabs[4]:
     st.caption("Riders: " + ", ".join(rf["ring_riders"]) + ". 100% of claims are 'item_missing'.")
     r = f.groupby("order_month")[["refund_ring", "refund_other"]].sum().reindex(months)
     fig = go.Figure()
-    fig.add_bar(x=[MONTH_NAME[m] for m in months], y=r.refund_other, name="Other refunds", marker_color=BLUE)
-    fig.add_bar(x=[MONTH_NAME[m] for m in months], y=r.refund_ring, name="Ring", marker_color=RED)
-    fig.update_traces(hovertemplate="₹%{y:,.0f}")
-    st.plotly_chart(base_layout(fig, 320, barmode="stack"), use_container_width=True)
+    fig.add_bar(
+        x=[MONTH_NAME[m] for m in months], y=r.refund_other / 1e5, name="Other refunds", marker_color=BLUE
+    )
+    fig.add_bar(x=[MONTH_NAME[m] for m in months], y=r.refund_ring / 1e5, name="Ring", marker_color=RED)
+    fig.update_traces(hovertemplate="₹%{y:,.1f} lakh")
+    st.plotly_chart(base_layout(fig, 320, barmode="stack", yaxis_title="₹ lakh"), use_container_width=True)
 
 # ------------------------------------------------------------------ 6
 with tabs[5]:
@@ -398,19 +454,30 @@ with tabs[7]:
     fig = go.Figure(
         go.Bar(
             y=plan.action[::-1],
-            x=plan.monthly_rs_impact[::-1],
+            x=plan.monthly_rs_impact[::-1] / 1e5,
             orientation="h",
             marker_color=BLUE,
             text=[lakh(v) for v in plan.monthly_rs_impact[::-1]],
             textposition="outside",
-            hovertemplate="₹%{x:,.0f}<extra></extra>",
+            hovertemplate="₹%{x:,.1f} lakh<extra></extra>",
+            cliponaxis=False,
         )
     )
     st.plotly_chart(
-        base_layout(fig, 330, hovermode="closest", xaxis_title="₹ per month"), use_container_width=True
+        base_layout(fig, 330, hovermode="closest", xaxis_title="₹ lakh per month"), use_container_width=True
     )
     st.dataframe(
-        plan.set_index("action").style.format({"monthly_rs_impact": "₹{:,.0f}"}), use_container_width=True
+        plan.assign(how_measured=plan.how_measured.str.replace("Rs ", "₹"))
+        .rename(
+            columns={
+                "action": "Action",
+                "monthly_rs_impact": "₹ / month",
+                "how_measured": "How we measure it",
+            }
+        )
+        .set_index("Action")
+        .style.format({"₹ / month": lakh}),
+        use_container_width=True,
     )
 
 st.caption(
