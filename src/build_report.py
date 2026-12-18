@@ -124,7 +124,7 @@ p1 = f"""
 <section class="page answer">
   <h1>Answer sheet</h1>
   <p class="meta"><b>Team name:</b> {TEAM} &nbsp;·&nbsp; <b>Team code:</b> {TEAM_CODE or "&nbsp;"} &nbsp;·&nbsp;
-  <b>Code link:</b> {CODE_LINK}{f" &nbsp;·&nbsp; <b>Dashboard:</b> {DASH_LINK}" if DASH_LINK else ""}</p>
+  <b>Code link:</b> <a href="{CODE_LINK}">{CODE_LINK}</a>{f' &nbsp;·&nbsp; <b>Dashboard:</b> <a href="{DASH_LINK}">{DASH_LINK}</a>' if DASH_LINK else ""}</p>
   <table class="ans"><thead><tr><th>Q</th><th>What to give</th><th>Our answer</th></tr></thead><tbody>
   {"".join(f"<tr><td><b>{q}</b></td><td>{w}</td><td class='v'>{v}</td></tr>" for q, w, v in answer_rows)}
   </tbody></table>
@@ -444,7 +444,8 @@ p12 = f"""
   <h3>Reproducibility</h3>
   <p><code>pip install -r requirements.txt</code>, place the six CSVs in <code>data/raw/Kirana10_Round1_Dataset/</code>, then
   <code>python src/clean.py && python src/part_a.py && python src/part_b.py && python src/charts.py && python src/build_report.py</code>.
-  The interactive dashboard: <code>streamlit run dashboard/app.py</code>{f" (live: {DASH_LINK})" if DASH_LINK else ""}.</p>
+  The interactive dashboard: <code>streamlit run dashboard/app.py</code>{f' (live: <a href="{DASH_LINK}">{DASH_LINK}</a>)' if DASH_LINK else ""}.
+  Code: <a href="{CODE_LINK}">{CODE_LINK}</a>.</p>
 </section>
 """
 
@@ -484,6 +485,7 @@ table.ans { font-size: 9.6pt; } table.ans td { padding: 2.6mm 2.4mm; } table.ans
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
 .conf td:first-child { width: 22%; font-weight: 600; } .conf td:nth-child(2) { width: 13%; }
 .plan td:nth-child(2) { white-space: nowrap; width: 16%; } .plan td:first-child { width: 30%; }
+a { color: #1a5fb4; text-decoration: none; }
 code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; padding: 0 2px; }
 """
 
