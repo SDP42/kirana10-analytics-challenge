@@ -393,3 +393,27 @@ if __name__ == "__main__":
         print(f"\n[{k}]", json.dumps(METRICS[k], indent=1, default=float))
     print(chan.round(2).to_string())
     print(plan_df.to_string())
+
+# =================================================================== 9. dashboard aggregates
+# Store x month sums of every bridge ingredient, so the dashboard can rebuild the bridge
+# for any month pair and any city without row-level data (raw data is not redistributed).
+agg = D.assign(
+    disc_fest=D.discount * D.fest, disc_other=D.discount * ~D.fest,
+    gw_disc_fest=D.discount * D.fest * D.noncod, gw_disc_other=D.discount * ~D.fest * D.noncod,
+    gw_gmv=D.gmv * D.noncod, gw_fee=D.delivery_fee * D.noncod,
+    refund_ring=D.refund_amt * D.ring, refund_other=D.refund_amt * ~D.ring,
+    refunded=D.refund_amt > 0, n=1,
+).groupby(["order_month", "store_id"]).agg(
+    orders=("n", "sum"), gmv=("gmv", "sum"), discount=("discount", "sum"), delivery_fee=("delivery_fee", "sum"),
+    net_revenue=("net_revenue", "sum"), cm=("cm", "sum"), minutes=("delivered_minutes", "sum"),
+    late=("late", "sum"), fest_orders=("fest", "sum"), refunded_orders=("refunded", "sum"),
+    disc_fest=("disc_fest", "sum"), disc_other=("disc_other", "sum"), gw_disc_fest=("gw_disc_fest", "sum"),
+    gw_disc_other=("gw_disc_other", "sum"), gw_gmv=("gw_gmv", "sum"), gw_fee=("gw_fee", "sum"),
+    refund_ring=("refund_ring", "sum"), refund_other=("refund_other", "sum"),
+).reset_index().merge(STORES[["store_id", "city"]], on="store_id")
+agg.to_csv(TAB / "dash_store_month.csv", index=False)
+wk_all = D.groupby(["order_week", "store_id"]).agg(orders=("late", "size"), late=("late", "sum")).reset_index()
+wk_all.to_csv(TAB / "dash_store_week.csv", index=False)
+(SESS.assign(month=SESS.date_ist.dt.to_period("M").astype(str))
+     .groupby(["month", "city", "app_version"])[["sessions", "orders_placed"]].sum()
+     .reset_index().to_csv(TAB / "dash_sessions_month.csv", index=False))
