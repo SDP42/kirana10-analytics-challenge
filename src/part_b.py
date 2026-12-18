@@ -84,7 +84,12 @@ rec["gmv_stores_opened_2026"] = (
 )
 save(rec, "dashboard_reconciliation")
 
-g = lambda col, m: float(rec.loc[m, col])
+
+def g(col: str, m: str) -> float:
+    """One reconciliation cell as a float."""
+    return float(rec.loc[m, col])
+
+
 METRICS["dashboard"] = {
     "dash_gmv_apr": g("dashboard_gmv", "2026-04"),
     "dash_gmv_nov": g("dashboard_gmv", "2026-11"),
@@ -225,7 +230,9 @@ fest_existing_share = fest.customer_id.isin(pre_oct_buyers).mean()
 
 # Incrementality test 1: month-on-month buyer retention (bought in t-1 -> buys in t)
 buyers = D.groupby("order_month").customer_id.apply(set)
-ret = pd.Series({m: len(buyers[m] & buyers[p]) / len(buyers[p]) for p, m in zip(MONTHS[:-1], MONTHS[1:])})
+ret = pd.Series(
+    {m: len(buyers[m] & buyers[p]) / len(buyers[p]) for p, m in zip(MONTHS[:-1], MONTHS[1:], strict=True)}
+)
 opc = D.groupby(["order_month", "customer_id"]).size().groupby("order_month").mean()
 base_ret = ret[["2026-06", "2026-07", "2026-08", "2026-09"]].mean()
 
@@ -254,8 +261,18 @@ org = CUST[~CUST.is_qa & (CUST.acquisition_channel == "organic")].groupby("signu
 org_lift = org[post].mean() - org["2026-09"]
 
 fest_n = fest.groupby("order_month").size()
-basket_band = lambda df: ((df.gmv >= 299) & (df.gmv < 350)).mean()
-fest_net_cost = lambda n: n * 150 * (1 - GW * nov.noncod.mean())
+
+
+def basket_band(df: pd.DataFrame) -> float:
+    """Share of baskets sitting just above the Rs 299 FEST50 minimum."""
+    return ((df.gmv >= 299) & (df.gmv < 350)).mean()
+
+
+def fest_net_cost(n_orders: float) -> float:
+    """Rs 150 per FEST50 order, net of the 1.8% gateway fee it saves on prepaid orders."""
+    return n_orders * 150 * (1 - GW * nov.noncod.mean())
+
+
 REPLACEMENT_BUDGET = 1_000_000  # proposed cap for a targeted win-back / first-order offer
 METRICS["fest"] = {
     "orders_oct": int(fest_n["2026-10"]),
@@ -459,7 +476,7 @@ METRICS["marketing"] = {
     "cm_60d_ex_ring": chan.cm_60d_ex_ring.round(2).to_dict(),
 }
 
-# =================================================================== 8. 90-day plan sizing (monthly, Nov run-rate)
+# =================================================================== 8. 90-day plan (Rs/month, Nov run-rate)
 cm_nonfest_pre = float(sep.cm.mean())
 infl_nov = float(sp.loc["2026-11", "influencer"])
 ref_cac = float(cac.loc["2026-11", "referral"])
@@ -478,12 +495,14 @@ plan = [
     (
         "1. Replace blanket FEST50 with a capped, targeted offer",
         METRICS["fest"]["plan_saving_nov"],
-        "Discount Rs/order and FEST share weekly; GMV per buyer must hold (~Rs 950/month); 10% holdout cell to read true incrementality; CM/order > Rs 0 by week 4",
+        "Discount Rs/order and FEST share weekly; GMV per buyer must hold (~Rs 950/month); "
+        "10% holdout cell to read true incrementality; CM/order > Rs 0 by week 4",
     ),
     (
         "2. Shut the Hyderabad refund ring; add refund controls",
         -METRICS["refunds"]["ring_monthly_cm_oct_nov"],
-        "H02/H03 refund rate back to network ~3%; item_missing refunds per rider per week; refund Rs per order",
+        "H02/H03 refund rate back to network ~3%; item_missing refunds per rider per week; "
+        "refund Rs per order",
     ),
     (
         "3. Finish the v5.0 rollout to every city (no rollback)",
