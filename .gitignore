@@ -1,0 +1,15 @@
+# Raw competition data and brief: not to be redistributed (Round 1 rules)
+data/
+*.zip
+Analytics_Challenge_2026_Round1_Problem_Statement.pdf
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
