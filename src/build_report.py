@@ -4,11 +4,11 @@ Run after part_a.py, part_b.py and charts.py:
     python src/build_report.py            -> report/report.html and report/<TEAM>_Round1.pdf
 Every number is read from outputs/tables, so the report cannot drift from the code.
 """
+
 import json
 import os
 import shutil
 import subprocess
-from pathlib import Path
 
 import pandas as pd
 
@@ -88,16 +88,37 @@ answer_rows = [
     ("A2", "October 2026 net revenue (₹)", "₹" + a("A2", "Oct")),
     ("A3", "CM per order: Sep 2026 · Nov 2026 (₹)", f"₹{a('A3', 'Sep')} · −₹{a('A3', 'Nov').lstrip('-')}"),
     ("A4", "July cohort size · 30-day repeat %", f"{a('A4', 'size')} · {a('A4', 'repeat')}%"),
-    ("A5", "Repeat % late first order · on-time first order", f"{a('A5', 'late first')}% · {a('A5', 'on-time')}%"),
-    ("A6", "store_id · first week above 25% (Monday)", f"{a('A6', 'Store').split()[0]} · {a('A6', 'First week')}"),
-    ("A7", "rider_ids · accounts · ₹ refunded", f"{a('A7', 'Rider')} · {a('A7', 'accounts')} · ₹{a('A7', 'Total')}"),
-    ("A8", "Conv % v4.9 · v5.0 · within-city diff (pp) · better/worse",
-     f"{a('A8', 'v4.9')}% · {a('A8', 'v5.0')}% · {a('A8', 'Within')} pp · {a('A8', 'Verdict')}"),
-    ("A9", "% by existing customers · avg gmv Aug–Sep · Oct–Nov",
-     f"{a('A9', '%')}% · ₹{a('A9', 'Aug-Sep')} · ₹{a('A9', 'Oct-Nov')}"),
-    ("A10", "CAC google · meta · referral · influencer · cheapest · most expensive",
-     f"₹{a('A10', 'google')} · ₹{a('A10', 'meta')} · ₹{a('A10', 'CAC referral')} · ₹{a('A10', 'influencer (Rs)')} · "
-     f"{a('A10', 'Cheapest')} · {a('A10', 'Most')}"),
+    (
+        "A5",
+        "Repeat % late first order · on-time first order",
+        f"{a('A5', 'late first')}% · {a('A5', 'on-time')}%",
+    ),
+    (
+        "A6",
+        "store_id · first week above 25% (Monday)",
+        f"{a('A6', 'Store').split()[0]} · {a('A6', 'First week')}",
+    ),
+    (
+        "A7",
+        "rider_ids · accounts · ₹ refunded",
+        f"{a('A7', 'Rider')} · {a('A7', 'accounts')} · ₹{a('A7', 'Total')}",
+    ),
+    (
+        "A8",
+        "Conv % v4.9 · v5.0 · within-city diff (pp) · better/worse",
+        f"{a('A8', 'v4.9')}% · {a('A8', 'v5.0')}% · {a('A8', 'Within')} pp · {a('A8', 'Verdict')}",
+    ),
+    (
+        "A9",
+        "% by existing customers · avg gmv Aug–Sep · Oct–Nov",
+        f"{a('A9', '%')}% · ₹{a('A9', 'Aug-Sep')} · ₹{a('A9', 'Oct-Nov')}",
+    ),
+    (
+        "A10",
+        "CAC google · meta · referral · influencer · cheapest · most expensive",
+        f"₹{a('A10', 'google')} · ₹{a('A10', 'meta')} · ₹{a('A10', 'CAC referral')} · ₹{a('A10', 'influencer (Rs)')} · "
+        f"{a('A10', 'Cheapest')} · {a('A10', 'Most')}",
+    ),
 ]
 p1 = f"""
 <section class="page answer">
@@ -157,7 +178,8 @@ rec_tbl = "".join(
     f"<tr><td>{MON[i]}</td><td>{crore(r.dashboard_gmv, 3)}</td><td>{lakh(r.less_duplicates)}</td><td>{lakh(r.less_test_orders)}</td>"
     f"<td>{lakh(r.less_cancelled)}</td><td><b>{crore(r.clean_delivered_gmv, 3)}</b></td><td>{int(r.dashboard_orders):,}</td>"
     f"<td><b>{int(r.clean_delivered_orders):,}</b></td><td>{crore(r.net_revenue, 2)}</td><td>{lakh(r.total_cm)}</td></tr>"
-    for i, (_, r) in enumerate(rec.iterrows()))
+    for i, (_, r) in enumerate(rec.iterrows())
+)
 p3 = f"""
 <section class="page">
   <h2><span>Q1</span> Can we trust the dashboard? The level is a bit high; the growth story is wrong</h2>
@@ -189,7 +211,9 @@ p3 = f"""
 b_rows = "".join(
     f"<tr><td>{c}</td><td class='{'neg' if v < 0 else 'pos'}'>{sgn(v)}</td><td>{lakh(r.rs_per_month_at_nov_volume)}</td>"
     f"<td>{pct(abs(v) / abs(br['end'] - br['start']), 0) if v < 0 else '—'}</td></tr>"
-    for c, r in bridge_df.iterrows() for v in [r.rs_per_order])
+    for c, r in bridge_df.iterrows()
+    for v in [r.rs_per_order]
+)
 p4 = f"""
 <section class="page">
   <h2><span>Q2</span> Why CM per order fell from {sgn(br['start'])} to {sgn(br['end'])}</h2>
@@ -236,7 +260,8 @@ p5 = f"""
 # ------------------------------------------------------------------ page 6: app
 app_rows = "".join(
     f"<tr><td>{c}</td><td>{r['conv_4.9']:.3f}%</td><td>{r['conv_5.0']:.3f}%</td><td class='pos'>+{r.diff_pp:.3f}</td><td>{pct(r['share_5.0'], 0)}</td></tr>"
-    for c, r in appc.sort_values("conv_4.9", ascending=False).iterrows())
+    for c, r in appc.sort_values("conv_4.9", ascending=False).iterrows()
+)
 p6 = f"""
 <section class="page">
   <h2><span>Verdict</span> App v5.0: the product team is wrong. Keep it and finish the rollout</h2>
@@ -283,7 +308,8 @@ p7 = f"""
 st_rows = "".join(
     f"<tr><td>{s}</td><td>{r.city}</td><td>{int(r.orders):,}</td><td>{pct(r.late_share)}</td><td>{r.avg_minutes:.1f}</td>"
     f"<td>{int(r.current_pickers)}</td><td>{r.orders_per_picker_day:.1f}</td><td>{sgn(r.cm_per_order)}</td><td>{sgn(r.refund_per_order)}</td></tr>"
-    for s, r in stores.head(6).iterrows())
+    for s, r in stores.head(6).iterrows()
+)
 p8 = f"""
 <section class="page">
   <h2><span>Verdict</span> Store operations: one broken store, and a network that is slowing down</h2>
@@ -309,8 +335,11 @@ paid = ["referral", "meta_ads", "google_ads", "influencer"]
 ch_rows = "".join(
     f"<tr><td>{c}</td><td>{inr(mk['cac_oct'][c], 2)}</td><td>{inr(mk['cac_nov'][c], 2)}</td><td>{lakh(mk['spend_nov'][c])}</td>"
     f"<td>{chan.loc[c, 'orders_60d']:.2f}</td><td>{inr(chan.loc[c, 'gmv_60d'])}</td><td>{int(chan.loc[c, 'ring_accounts'])}</td></tr>"
-    for c in paid) + (f"<tr><td>organic</td><td>—</td><td>—</td><td>—</td><td>{chan.loc['organic', 'orders_60d']:.2f}</td>"
-                      f"<td>{inr(chan.loc['organic', 'gmv_60d'])}</td><td>{int(chan.loc['organic', 'ring_accounts'])}</td></tr>")
+    for c in paid
+) + (
+    f"<tr><td>organic</td><td>—</td><td>—</td><td>—</td><td>{chan.loc['organic', 'orders_60d']:.2f}</td>"
+    f"<td>{inr(chan.loc['organic', 'gmv_60d'])}</td><td>{int(chan.loc['organic', 'ring_accounts'])}</td></tr>"
+)
 p9 = f"""
 <section class="page">
   <h2><span>Verdict</span> Marketing: the next rupee goes to referral; stop influencer</h2>
@@ -332,7 +361,8 @@ p9 = f"""
 
 # ------------------------------------------------------------------ page 10: plan
 plan_rows = "".join(
-    f"<tr><td><b>{p[0]}</b></td><td class='pos'>+{lakh(p[1])}</td><td>{p[2]}</td></tr>" for p in plan)
+    f"<tr><td><b>{p[0]}</b></td><td class='pos'>+{lakh(p[1])}</td><td>{p[2]}</td></tr>" for p in plan
+)
 p10 = f"""
 <section class="page">
   <h2><span>Q6</span> The 90-day plan: five actions, ranked by monthly ₹ impact</h2>
@@ -398,7 +428,10 @@ p11 = f"""
 """
 
 # ------------------------------------------------------------------ appendix
-apr_rows = "".join(f"<tr><td>{c}</td><td class='{'neg' if r.rs_per_order < 0 else 'pos'}'>{sgn(r.rs_per_order)}</td></tr>" for c, r in bridge_apr.iterrows())
+apr_rows = "".join(
+    f"<tr><td>{c}</td><td class='{'neg' if r.rs_per_order < 0 else 'pos'}'>{sgn(r.rs_per_order)}</td></tr>"
+    for c, r in bridge_apr.iterrows()
+)
 p12 = f"""
 <section class="page">
   <h2>Appendix: the slide started before FEST50</h2>
@@ -456,6 +489,16 @@ out_html.write_text(html, encoding="utf-8")
 
 chrome = shutil.which("google-chrome") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 pdf = REPORT / f"{TEAM}_Round1.pdf"
-subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                f"--print-to-pdf={pdf}", out_html.as_uri()], check=True, capture_output=True)
+subprocess.run(
+    [
+        chrome,
+        "--headless=new",
+        "--disable-gpu",
+        "--no-pdf-header-footer",
+        f"--print-to-pdf={pdf}",
+        out_html.as_uri(),
+    ],
+    check=True,
+    capture_output=True,
+)
 print("wrote", out_html, "and", pdf)

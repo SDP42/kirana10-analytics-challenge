@@ -3,14 +3,14 @@
 Run:  python src/clean.py && python src/part_a.py
 Writes outputs/tables/part_a_answers.csv and prints the answer sheet.
 """
+
 import pandas as pd
-import numpy as np
 
 import config as C
 from clean import load_clean
 
 T = load_clean()
-D = T["delivered"]          # clean delivered orders, rupees, IST, with CM
+D = T["delivered"]  # clean delivered orders, rupees, IST, with CM
 CUST = T["customers"]
 SESS = T["sessions"]
 MKT = T["marketing"]

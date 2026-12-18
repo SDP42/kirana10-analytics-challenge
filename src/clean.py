@@ -8,8 +8,9 @@ All timestamps are converted from UTC to IST before any date logic.
 
 Run:  python src/clean.py   -> writes data/clean/*.parquet and a cleaning log
 """
-import pandas as pd
+
 import numpy as np
+import pandas as pd
 
 import config as C
 
@@ -27,8 +28,9 @@ def load_raw():
         "refunds": pd.read_csv(d / "refunds.csv"),
         "stores": pd.read_csv(d / "stores.csv", parse_dates=["open_date"]),
         "marketing": pd.read_csv(d / "marketing_spend.csv", parse_dates=["date_ist"]),
-        "sessions": pd.read_csv(d / "app_sessions_daily.csv", parse_dates=["date_ist"],
-                                dtype={"app_version": str}),
+        "sessions": pd.read_csv(
+            d / "app_sessions_daily.csv", parse_dates=["date_ist"], dtype={"app_version": str}
+        ),
     }
 
 
@@ -37,7 +39,7 @@ def add_time_cols(df: pd.DataFrame, ts_col: str, prefix: str) -> pd.DataFrame:
     df[f"{prefix}_ts_ist"] = ist
     df[f"{prefix}_date"] = ist.dt.normalize()
     df[f"{prefix}_month"] = ist.dt.to_period("M").astype(str)
-    df[f"{prefix}_week"] = (ist.dt.normalize() - pd.to_timedelta(ist.dt.weekday, unit="D"))
+    df[f"{prefix}_week"] = ist.dt.normalize() - pd.to_timedelta(ist.dt.weekday, unit="D")
     return df
 
 
@@ -53,10 +55,8 @@ def contribution_margin(o: pd.DataFrame) -> pd.DataFrame:
     o["cogs"] = C.COGS_RATE * o.gmv
     o["rider_cost"] = C.RIDER_BASE + C.RIDER_PER_MIN * o.delivered_minutes
     o["packaging"] = C.PACKAGING
-    o["gateway"] = np.where(o.payment_method.isin(C.GATEWAY_METHODS),
-                            C.GATEWAY_RATE * o.net_revenue, 0.0)
-    o["cm"] = (o.net_revenue - o.cogs - o.rider_cost - o.packaging
-               - o.gateway - o.refund_amt)
+    o["gateway"] = np.where(o.payment_method.isin(C.GATEWAY_METHODS), C.GATEWAY_RATE * o.net_revenue, 0.0)
+    o["cm"] = o.net_revenue - o.cogs - o.rider_cost - o.packaging - o.gateway - o.refund_amt
     return o
 
 
@@ -99,9 +99,14 @@ def build():
     c["is_qa"] = c.customer_id.str.startswith(C.QA_PREFIX)
 
     return {
-        "orders_all": orders_all, "orders": o, "delivered": deliv,
-        "customers": c, "refunds": r, "stores": raw["stores"],
-        "marketing": raw["marketing"], "sessions": raw["sessions"],
+        "orders_all": orders_all,
+        "orders": o,
+        "delivered": deliv,
+        "customers": c,
+        "refunds": r,
+        "stores": raw["stores"],
+        "marketing": raw["marketing"],
+        "sessions": raw["sessions"],
     }, log
 
 

@@ -1,4 +1,5 @@
 """Shared paths and business constants for the Kirana10 analysis."""
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
