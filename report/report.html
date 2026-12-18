@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Outliers_Round1</title><style>
-@page { size: A4; margin: 13mm 13mm 12mm 13mm; }
+@page { size: A4; margin: 13mm 13mm 15mm 13mm;
+  @bottom-left { content: "Team Outliers · Kirana10 board report · Hack4Hack Analytics Challenge 2026"; font: 7pt Helvetica, Arial, sans-serif; color: #888; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt Helvetica, Arial, sans-serif; color: #888; } }
 * { box-sizing: border-box; }
 body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #191919; font-size: 9.3pt; line-height: 1.38; margin: 0; }
 .page { page-break-after: always; }
@@ -10,7 +12,9 @@ h2 span { background: #257de0; color: #fff; font-size: 9pt; padding: 1px 6px; bo
 h3 { font-size: 10pt; margin: 3mm 0 1mm; }
 .kicker { color: #666; text-transform: uppercase; letter-spacing: 1px; font-size: 8pt; }
 .lede { font-size: 10.6pt; line-height: 1.45; }
-p, ul, ol { margin: 1.5mm 0; } li { margin: 0.8mm 0; } ul, ol { padding-left: 5mm; }
+p, ul, ol { margin: 1.5mm 0; }
+p, li, .lede, .verdict, .method, .note { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+ul.short li { text-align: left; hyphens: manual; } li { margin: 0.8mm 0; } ul, ol { padding-left: 5mm; }
 figure { margin: 2mm 0; text-align: center; } figure img { max-width: 100%; max-height: 82mm; }
 figure.tall img { max-height: 112mm; width: 92%; }
 figcaption { font-size: 8pt; color: #666; }
@@ -82,7 +86,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
 </section>
 
 <section class="page">
-  <h2><span>Q1</span> Can we trust the dashboard? The level is a bit high; the growth story is wrong</h2>
+  <h2><span>Q1</span> Can we trust the dashboard? Slightly high, and the wrong metric</h2>
   <p>We rebuilt the dashboard from the raw orders file. It matches the CEO's figures exactly (₹2.040 Cr Apr,
   ₹3.702 Cr Nov) when it sums <b>every row</b>: ingestion-retry duplicates, QA/lab test orders and cancelled orders.
   Removing them takes November to ₹3.527 Cr.</p>
@@ -110,7 +114,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
   <h2><span>Q2</span> Why CM per order fell from +₹18.13 to −₹69.92</h2>
   <figure class="tall"><img src="../outputs/charts/03_bridge_sep_nov.png"></figure>
   <table class="num"><thead><tr><th>Cause (Sep → Nov)</th><th>₹ / order</th><th>₹ / month at Nov volume</th><th>Share of the fall</th></tr></thead>
-  <tbody><tr><td>September CM per order</td><td>+₹18.13</td><td></td><td></td></tr><tr><td>FEST50 coupon (Rs 150 flat)</td><td class='neg'>−₹82.17</td><td>−₹73.2 lakh</td><td>93%</td></tr><tr><td>Other coupons (SAVE30/WELCOME100)</td><td class='pos'>+₹2.14</td><td>₹1.9 lakh</td><td>—</td></tr><tr><td>Smaller baskets (gross margin on GMV)</td><td class='neg'>−₹7.75</td><td>−₹6.9 lakh</td><td>9%</td></tr><tr><td>Delivery / small-cart fees</td><td class='neg'>−₹0.49</td><td>−₹0.4 lakh</td><td>1%</td></tr><tr><td>Slower delivery, whole network (+min/order)</td><td class='neg'>−₹1.48</td><td>−₹1.3 lakh</td><td>2%</td></tr><tr><td>B03 store breakdown (excess minutes)</td><td class='pos'>+₹0.04</td><td>₹0.0 lakh</td><td>—</td></tr><tr><td>Refund-abuse ring (Hyderabad)</td><td class='pos'>+₹1.37</td><td>₹1.2 lakh</td><td>—</td></tr><tr><td>Normal refunds</td><td class='pos'>+₹0.28</td><td>₹0.3 lakh</td><td>—</td></tr>
+  <tbody><tr><td>September CM per order</td><td>+₹18.13</td><td></td><td></td></tr><tr><td>FEST50 coupon (₹150 flat)</td><td class='neg'>−₹82.17</td><td>−₹73.2 lakh</td><td>93%</td></tr><tr><td>Other coupons (SAVE30/WELCOME100)</td><td class='pos'>+₹2.14</td><td>₹1.9 lakh</td><td>—</td></tr><tr><td>Smaller baskets (gross margin on GMV)</td><td class='neg'>−₹7.75</td><td>−₹6.9 lakh</td><td>9%</td></tr><tr><td>Delivery / small-cart fees</td><td class='neg'>−₹0.49</td><td>−₹0.4 lakh</td><td>1%</td></tr><tr><td>Slower delivery, whole network (+min/order)</td><td class='neg'>−₹1.48</td><td>−₹1.3 lakh</td><td>2%</td></tr><tr><td>B03 store breakdown (excess minutes)</td><td class='pos'>+₹0.04</td><td>₹0.0 lakh</td><td>—</td></tr><tr><td>Refund-abuse ring (Hyderabad)</td><td class='pos'>+₹1.37</td><td>₹1.2 lakh</td><td>—</td></tr><tr><td>Normal refunds</td><td class='pos'>+₹0.28</td><td>₹0.3 lakh</td><td>—</td></tr>
   <tr class="tot"><td>November CM per order</td><td>−₹69.92</td><td>−₹78.4 lakh vs Sep rate</td><td>100%</td></tr></tbody></table>
   <p class="method"><b>How the bridge is built (exact, no residual).</b> CM per order is an average of finance's line items, so the change in each line's
   average adds up exactly to the change in CM. Each line is then split by cause: discount into FEST50 vs other coupons; refunds into ring accounts vs everyone else;
@@ -126,8 +130,8 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
 </section>
 
 <section class="page">
-  <h2><span>Verdict</span> FEST50: stop the blanket coupon. It splits baskets instead of growing demand</h2>
-  <div class="verdict neg">FEST50 cost ₹144.4 lakh in Oct–Nov and produced little or no extra spend. Confidence: <b>high</b>.
+  <h2><span>Q2 · Verdict</span> FEST50 splits baskets instead of growing demand: stop it</h2>
+  <div class="verdict neg">FEST50 cost ₹1.44 Cr in Oct–Nov and produced little or no extra spend. Confidence: <b>high</b>.
   Three independent signals agree, and the result is consistent across cohorts.</div>
   <figure class=""><img src="../outputs/charts/04_fest_splitting.png"></figure>
   <div class="two"><div><ul>
@@ -145,7 +149,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
 </section>
 
 <section class="page">
-  <h2><span>Verdict</span> App v5.0: the product team is wrong. Keep it and finish the rollout</h2>
+  <h2><span>Q3 · Verdict</span> App v5.0: the product team is wrong. Keep it and finish the rollout</h2>
   <div class="verdict pos">v5.0 lifts conversion by <b>+0.736 pp</b> (weighted by v5.0 sessions), and it is better in <b>7 of 7</b> cities.
   Confidence: <b>high</b>. The gain is consistent in every city (+0.67 to +0.77 pp), and both versions ran side by side on the same days.</div>
   <figure class=""><img src="../outputs/charts/06_app_simpson.png"></figure>
@@ -161,7 +165,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
 </section>
 
 <section class="page">
-  <h2><span>Verdict</span> Hyderabad refunds are not noise: an organised ring with inside help</h2>
+  <h2><span>Q4 · Verdict</span> Hyderabad refunds are not noise: an organised ring with inside help</h2>
   <div class="verdict neg">126 customer accounts and 4 riders (RD1598, RD6214, RD8567, RD9255) took <b>₹20,64,098</b> in refunds,
   about ₹6.8 lakh a month now. Confidence: <b>high</b>. Device, rider and refund signals each identify the same group on their own.</div>
   <figure class=""><img src="../outputs/charts/07_refunds.png"></figure>
@@ -200,7 +204,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
 </section>
 
 <section class="page">
-  <h2><span>Verdict</span> Marketing: the next rupee goes to referral; stop influencer</h2>
+  <h2><span>Q5 · Verdict</span> Marketing: the next rupee goes to referral; stop influencer</h2>
   <div class="verdict pos">Referral buys a customer for <b>₹115.74</b>, influencer for <b>₹3,711.42</b> (32× more) in October, and the customers are the same.
   Confidence: <b>medium-high</b>. CAC is exact, but last-touch attribution in <code>acquisition_channel</code> may over-credit paid channels.</div>
   <figure class=""><img src="../outputs/charts/09_cac.png"></figure>
@@ -218,7 +222,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
 
 <section class="page">
   <h2><span>Q6</span> The 90-day plan: five actions, ranked by monthly ₹ impact</h2>
-  <table class="plan"><thead><tr><th>Action</th><th>₹ / month (Nov run-rate)</th><th>How we measure it</th></tr></thead><tbody><tr><td><b>1. Replace blanket FEST50 with a capped, targeted offer</b></td><td class='pos'>+₹63.2 lakh</td><td>Discount Rs/order and FEST share weekly; GMV per buyer must hold (~Rs 950/month); 10% holdout cell to read true incrementality; CM/order > Rs 0 by week 4</td></tr><tr><td><b>2. Shut the Hyderabad refund ring; add refund controls</b></td><td class='pos'>+₹6.9 lakh</td><td>H02/H03 refund rate back to network ~3%; item_missing refunds per rider per week; refund Rs per order</td></tr><tr><td><b>3. Finish the v5.0 rollout to every city (no rollback)</b></td><td class='pos'>+₹5.4 lakh</td><td>Staged city rollout with 4.9 holdback; same-city conversion 5.0 vs 4.9 daily; orders/session</td></tr><tr><td><b>4. Move influencer budget to referral, with device checks</b></td><td class='pos'>+₹3.3 lakh</td><td>CAC by channel monthly; sign-ups per Rs 1 lakh; share of new accounts on an already-seen device_id</td></tr><tr><td><b>5. Fix B03 and add picker capacity where minutes are rising</b></td><td class='pos'>+₹1.6 lakh</td><td>B03 weekly late share < 6%; network avg minutes back to 10.5; 30-day repeat of first-time buyers</td></tr>
+  <table class="plan"><thead><tr><th>Action</th><th>₹ / month (Nov run-rate)</th><th>How we measure it</th></tr></thead><tbody><tr><td><b>1. Replace blanket FEST50 with a capped, targeted offer</b></td><td class='pos'>+₹63.2 lakh</td><td>Discount Rs/order and FEST share weekly; GMV per buyer must hold (~₹950/month); 10% holdout cell to read true incrementality; CM/order > ₹0 by week 4</td></tr><tr><td><b>2. Shut the Hyderabad refund ring; add refund controls</b></td><td class='pos'>+₹6.9 lakh</td><td>H02/H03 refund rate back to network ~3%; item_missing refunds per rider per week; refund ₹per order</td></tr><tr><td><b>3. Finish the v5.0 rollout to every city (no rollback)</b></td><td class='pos'>+₹5.4 lakh</td><td>Staged city rollout with 4.9 holdback; same-city conversion 5.0 vs 4.9 daily; orders/session</td></tr><tr><td><b>4. Move influencer budget to referral, with device checks</b></td><td class='pos'>+₹3.3 lakh</td><td>CAC by channel monthly; sign-ups per ₹1 lakh; share of new accounts on an already-seen device_id</td></tr><tr><td><b>5. Fix B03 and add picker capacity where minutes are rising</b></td><td class='pos'>+₹1.6 lakh</td><td>B03 weekly late share < 6%; network avg minutes back to 10.5; 30-day repeat of first-time buyers</td></tr>
   <tr class="tot"><td>Total, net of the ₹1.6 lakh overlap between actions 1 and 2</td><td class="pos">+₹78.6 lakh</td>
   <td>Company CM moves from −₹62.3 lakh (Nov) to about ₹16.4 lakh a month.</td></tr></tbody></table>
   <div class="two"><div>
@@ -232,7 +236,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
    <li><b>Operations.</b> Audit B03's roster from 7 Sep and restore picker headcount; promise 15 minutes at B03 until late share is below 6%.
    Add pickers in stores above 12 orders per picker per day. Saving counts rider minutes only; the retention gain (13 pp on late first orders) comes on top.</li>
   </ol></div><div>
-  <h3>Monday dashboard (replaces GMV-only view)</h3><ul>
+  <h3>Monday dashboard (replaces GMV-only view)</h3><ul class="short">
    <li>Clean delivered orders and GMV (IST, de-duplicated, no test data)</li>
    <li><b>Net revenue and CM per order</b>, weekly, with the bridge</li>
    <li>Discount per order by coupon; share of baskets within ₹50 of any coupon threshold</li>
@@ -241,7 +245,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
    <li>Conversion by app version <i>within</i> city</li>
    <li>CAC by channel, and 60-day orders per new customer</li>
   </ul>
-  <h3>Data fixes (engineering, week 1)</h3><ul>
+  <h3>Data fixes (engineering, week 1)</h3><ul class="short">
    <li>Idempotent ingestion keyed on order_id (stops duplicates)</li>
    <li>Normalise POS amounts to rupees at source; flag the currency unit</li>
    <li>Exclude QA accounts and S000 in the warehouse layer</li>
@@ -250,7 +254,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
 </section>
 
 <section class="page">
-  <h2>How sure are we, and what we assumed</h2>
+  <h2><span>Method</span> How sure are we, and what we assumed</h2>
   <table class="conf"><thead><tr><th>Finding</th><th>Confidence</th><th>Why</th></tr></thead><tbody>
    <tr><td>Dashboard rebuild and gaps</td><td>High</td><td>Our rebuild matches the CEO's two numbers to 4 significant figures; every gap item is counted row by row.</td></tr>
    <tr><td>Margin bridge</td><td>High</td><td>Exact algebra on finance's cost model; the bars add up with zero residual (checked in code).</td></tr>
@@ -276,12 +280,12 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
 </section>
 
 <section class="page">
-  <h2>Appendix: the slide started before FEST50</h2>
+  <h2><span>Appendix</span> The slide started before FEST50</h2>
   <p>From April to September, CM per order fell from +₹29.78 to +₹18.13, mostly because of the refund ring (from August) and rising WELCOME100 use.
   The April → November bridge puts the ring as the second-largest cause after FEST50.</p>
   <figure class="tall"><img src="../outputs/charts/03b_bridge_apr_nov.png"></figure>
   <table class="num"><thead><tr><th>Cause (Apr → Nov)</th><th>₹ / order</th></tr></thead><tbody>
-  <tr><td>April CM per order</td><td>+₹29.78</td></tr><tr><td>FEST50 coupon (Rs 150 flat)</td><td class='neg'>−₹82.17</td></tr><tr><td>Other coupons (SAVE30/WELCOME100)</td><td class='neg'>−₹1.35</td></tr><tr><td>Smaller baskets (gross margin on GMV)</td><td class='neg'>−₹6.76</td></tr><tr><td>Delivery / small-cart fees</td><td class='neg'>−₹0.46</td></tr><tr><td>Slower delivery, whole network (+min/order)</td><td class='neg'>−₹1.48</td></tr><tr><td>B03 store breakdown (excess minutes)</td><td class='neg'>−₹0.34</td></tr><tr><td>Refund-abuse ring (Hyderabad)</td><td class='neg'>−₹7.32</td></tr><tr><td>Normal refunds</td><td class='pos'>+₹0.16</td></tr><tr class="tot"><td>November CM per order</td><td>−₹69.92</td></tr></tbody></table>
+  <tr><td>April CM per order</td><td>+₹29.78</td></tr><tr><td>FEST50 coupon (₹150 flat)</td><td class='neg'>−₹82.17</td></tr><tr><td>Other coupons (SAVE30/WELCOME100)</td><td class='neg'>−₹1.35</td></tr><tr><td>Smaller baskets (gross margin on GMV)</td><td class='neg'>−₹6.76</td></tr><tr><td>Delivery / small-cart fees</td><td class='neg'>−₹0.46</td></tr><tr><td>Slower delivery, whole network (+min/order)</td><td class='neg'>−₹1.48</td></tr><tr><td>B03 store breakdown (excess minutes)</td><td class='neg'>−₹0.34</td></tr><tr><td>Refund-abuse ring (Hyderabad)</td><td class='neg'>−₹7.32</td></tr><tr><td>Normal refunds</td><td class='pos'>+₹0.16</td></tr><tr class="tot"><td>November CM per order</td><td>−₹69.92</td></tr></tbody></table>
   <h3>Reproducibility</h3>
   <p><code>pip install -r requirements.txt</code>, place the six CSVs in <code>data/raw/Kirana10_Round1_Dataset/</code>, then
   <code>python src/clean.py && python src/part_a.py && python src/part_b.py && python src/charts.py && python src/build_report.py</code>.
