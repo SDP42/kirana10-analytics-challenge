@@ -182,7 +182,7 @@ rec_tbl = "".join(
 )
 p3 = f"""
 <section class="page">
-  <h2><span>Q1</span> Can we trust the dashboard? The level is a bit high; the growth story is wrong</h2>
+  <h2><span>Q1</span> Can we trust the dashboard? Slightly high, and the wrong metric</h2>
   <p>We rebuilt the dashboard from the raw orders file. It matches the CEO's figures exactly ({crore(d['dash_gmv_apr'], 3)} Apr,
   {crore(d['dash_gmv_nov'], 3)} Nov) when it sums <b>every row</b>: ingestion-retry duplicates, QA/lab test orders and cancelled orders.
   Removing them takes November to {crore(d['clean_gmv_nov'], 3)}.</p>
@@ -238,8 +238,8 @@ p4 = f"""
 # ------------------------------------------------------------------ page 5: FEST50
 p5 = f"""
 <section class="page">
-  <h2><span>Verdict</span> FEST50: stop the blanket coupon. It splits baskets instead of growing demand</h2>
-  <div class="verdict neg">FEST50 cost {lakh(f['discount_oct_nov'])} in Oct–Nov and produced little or no extra spend. Confidence: <b>high</b>.
+  <h2><span>Q2 · Verdict</span> FEST50 splits baskets instead of growing demand: stop it</h2>
+  <div class="verdict neg">FEST50 cost {crore(f['discount_oct_nov'])} in Oct–Nov and produced little or no extra spend. Confidence: <b>high</b>.
   Three independent signals agree, and the result is consistent across cohorts.</div>
   {img("04_fest_splitting")}
   <div class="two"><div><ul>
@@ -264,7 +264,7 @@ app_rows = "".join(
 )
 p6 = f"""
 <section class="page">
-  <h2><span>Verdict</span> App v5.0: the product team is wrong. Keep it and finish the rollout</h2>
+  <h2><span>Q3 · Verdict</span> App v5.0: the product team is wrong. Keep it and finish the rollout</h2>
   <div class="verdict pos">v5.0 lifts conversion by <b>+{ap['within_city_pp']:.3f} pp</b> (weighted by v5.0 sessions), and it is better in <b>{ap['cities_better']} of {ap['n_cities']}</b> cities.
   Confidence: <b>high</b>. The gain is consistent in every city (+0.67 to +0.77 pp), and both versions ran side by side on the same days.</div>
   {img("06_app_simpson")}
@@ -283,7 +283,7 @@ p6 = f"""
 # ------------------------------------------------------------------ page 7: refunds
 p7 = f"""
 <section class="page">
-  <h2><span>Verdict</span> Hyderabad refunds are not noise: an organised ring with inside help</h2>
+  <h2><span>Q4 · Verdict</span> Hyderabad refunds are not noise: an organised ring with inside help</h2>
   <div class="verdict neg">{rf['ring_accounts']} customer accounts and 4 riders ({", ".join(rf['ring_riders'])}) took <b>{inr(rf['ring_total'])}</b> in refunds,
   about {lakh(rf['ring_monthly_refunds_oct_nov'])} a month now. Confidence: <b>high</b>. Device, rider and refund signals each identify the same group on their own.</div>
   {img("07_refunds")}
@@ -342,7 +342,7 @@ ch_rows = "".join(
 )
 p9 = f"""
 <section class="page">
-  <h2><span>Verdict</span> Marketing: the next rupee goes to referral; stop influencer</h2>
+  <h2><span>Q5 · Verdict</span> Marketing: the next rupee goes to referral; stop influencer</h2>
   <div class="verdict pos">Referral buys a customer for <b>{inr(mk['cac_oct']['referral'], 2)}</b>, influencer for <b>{inr(mk['cac_oct']['influencer'], 2)}</b> (32× more) in October, and the customers are the same.
   Confidence: <b>medium-high</b>. CAC is exact, but last-touch attribution in <code>acquisition_channel</code> may over-credit paid channels.</div>
   {img("09_cac")}
@@ -361,7 +361,8 @@ p9 = f"""
 
 # ------------------------------------------------------------------ page 10: plan
 plan_rows = "".join(
-    f"<tr><td><b>{p[0]}</b></td><td class='pos'>+{lakh(p[1])}</td><td>{p[2]}</td></tr>" for p in plan
+    f"<tr><td><b>{p[0]}</b></td><td class='pos'>+{lakh(p[1])}</td><td>{p[2].replace('Rs ', '₹')}</td></tr>"
+    for p in plan
 )
 p10 = f"""
 <section class="page">
@@ -380,7 +381,7 @@ p10 = f"""
    <li><b>Operations.</b> Audit B03's roster from 7 Sep and restore picker headcount; promise 15 minutes at B03 until late share is below 6%.
    Add pickers in stores above 12 orders per picker per day. Saving counts rider minutes only; the retention gain (13 pp on late first orders) comes on top.</li>
   </ol></div><div>
-  <h3>Monday dashboard (replaces GMV-only view)</h3><ul>
+  <h3>Monday dashboard (replaces GMV-only view)</h3><ul class="short">
    <li>Clean delivered orders and GMV (IST, de-duplicated, no test data)</li>
    <li><b>Net revenue and CM per order</b>, weekly, with the bridge</li>
    <li>Discount per order by coupon; share of baskets within ₹50 of any coupon threshold</li>
@@ -389,7 +390,7 @@ p10 = f"""
    <li>Conversion by app version <i>within</i> city</li>
    <li>CAC by channel, and 60-day orders per new customer</li>
   </ul>
-  <h3>Data fixes (engineering, week 1)</h3><ul>
+  <h3>Data fixes (engineering, week 1)</h3><ul class="short">
    <li>Idempotent ingestion keyed on order_id (stops duplicates)</li>
    <li>Normalise POS amounts to rupees at source; flag the currency unit</li>
    <li>Exclude QA accounts and S000 in the warehouse layer</li>
@@ -401,7 +402,7 @@ p10 = f"""
 # ------------------------------------------------------------------ page 11: confidence & assumptions
 p11 = f"""
 <section class="page">
-  <h2>How sure are we, and what we assumed</h2>
+  <h2><span>Method</span> How sure are we, and what we assumed</h2>
   <table class="conf"><thead><tr><th>Finding</th><th>Confidence</th><th>Why</th></tr></thead><tbody>
    <tr><td>Dashboard rebuild and gaps</td><td>High</td><td>Our rebuild matches the CEO's two numbers to 4 significant figures; every gap item is counted row by row.</td></tr>
    <tr><td>Margin bridge</td><td>High</td><td>Exact algebra on finance's cost model; the bars add up with zero residual (checked in code).</td></tr>
@@ -434,7 +435,7 @@ apr_rows = "".join(
 )
 p12 = f"""
 <section class="page">
-  <h2>Appendix: the slide started before FEST50</h2>
+  <h2><span>Appendix</span> The slide started before FEST50</h2>
   <p>From April to September, CM per order fell from {sgn(M['bridge_apr']['start'])} to {sgn(br['start'])}, mostly because of the refund ring (from August) and rising WELCOME100 use.
   The April → November bridge puts the ring as the second-largest cause after FEST50.</p>
   {img("03b_bridge_apr_nov", cls="tall")}
@@ -448,7 +449,9 @@ p12 = f"""
 """
 
 CSS = """
-@page { size: A4; margin: 13mm 13mm 12mm 13mm; }
+@page { size: A4; margin: 13mm 13mm 15mm 13mm;
+  @bottom-left { content: "Team __TEAM__ · Kirana10 board report · Hack4Hack Analytics Challenge 2026"; font: 7pt Helvetica, Arial, sans-serif; color: #888; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7pt Helvetica, Arial, sans-serif; color: #888; } }
 * { box-sizing: border-box; }
 body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #191919; font-size: 9.3pt; line-height: 1.38; margin: 0; }
 .page { page-break-after: always; }
@@ -459,7 +462,9 @@ h2 span { background: #257de0; color: #fff; font-size: 9pt; padding: 1px 6px; bo
 h3 { font-size: 10pt; margin: 3mm 0 1mm; }
 .kicker { color: #666; text-transform: uppercase; letter-spacing: 1px; font-size: 8pt; }
 .lede { font-size: 10.6pt; line-height: 1.45; }
-p, ul, ol { margin: 1.5mm 0; } li { margin: 0.8mm 0; } ul, ol { padding-left: 5mm; }
+p, ul, ol { margin: 1.5mm 0; }
+p, li, .lede, .verdict, .method, .note { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+ul.short li { text-align: left; hyphens: manual; } li { margin: 0.8mm 0; } ul, ol { padding-left: 5mm; }
 figure { margin: 2mm 0; text-align: center; } figure img { max-width: 100%; max-height: 82mm; }
 figure.tall img { max-height: 112mm; width: 92%; }
 figcaption { font-size: 8pt; color: #666; }
@@ -482,6 +487,7 @@ table.ans { font-size: 9.6pt; } table.ans td { padding: 2.6mm 2.4mm; } table.ans
 code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; padding: 0 2px; }
 """
 
+CSS = CSS.replace("__TEAM__", TEAM)
 html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TEAM}_Round1</title><style>{CSS}</style></head>
 <body>{p1}{p2}{p3}{p4}{p5}{p6}{p7}{p8}{p9}{p10}{p11}{p12}</body></html>"""
 out_html = REPORT / "report.html"
