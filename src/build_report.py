@@ -16,8 +16,8 @@ import config as C
 
 TEAM = os.environ.get("TEAM_NAME", "Outliers")
 TEAM_CODE = os.environ.get("TEAM_CODE", "6EC358")
-CODE_LINK = os.environ.get("CODE_LINK", "github.com/SDP42/kirana10-analytics-challenge")
-DASH_LINK = os.environ.get("DASH_LINK", "")
+CODE_LINK = os.environ.get("CODE_LINK", "https://github.com/SDP42/kirana10-analytics-challenge")
+DASH_LINK = os.environ.get("DASH_LINK", "https://kirana10-outliers.streamlit.app")
 
 TAB = C.TABLES_DIR
 REPORT = C.ROOT / "report"
