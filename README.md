@@ -6,6 +6,7 @@
 |---|---|
 | Board report (PDF, 12 pages) | [`report/Outliers_Round1.pdf`](report/Outliers_Round1.pdf) · [Google Drive](https://drive.google.com/file/d/1Q_y3VdS1MC2YSHx5bpGGr6yTdKnUDImW/view?usp=sharing) |
 | Live interactive dashboard | https://kirana10-outliers.streamlit.app |
+| Video walkthrough (4 min) | [Watch on Google Drive](https://drive.google.com/file/d/1r_u91dQIOfomOxM4Z29-Pt0LKShG3lOS/view?usp=sharing) |
 | Code (this repository) | https://github.com/SDP42/kirana10-analytics-challenge |
 | Deeper documentation | [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/DATA_QUALITY.md`](docs/DATA_QUALITY.md) · [`docs/DASHBOARD.md`](docs/DASHBOARD.md) · [`SUBMISSION.md`](SUBMISSION.md) |
 
@@ -478,6 +479,12 @@ Tab-by-tab guide: [`docs/DASHBOARD.md`](docs/DASHBOARD.md).
 More screenshots, one per tab, are in [`docs/DASHBOARD.md`](docs/DASHBOARD.md#screenshots).
 
 *The free Streamlit tier sleeps after a few idle days; the first visit wakes it in about 30 seconds.*
+
+---
+
+### Video walkthrough
+
+A 4-minute narrated video covers the problem, our approach, all ten Part A answers, every Part B verdict, the 90-day plan, and a tour of every dashboard tab: **[watch it on Google Drive](https://drive.google.com/file/d/1r_u91dQIOfomOxM4Z29-Pt0LKShG3lOS/view?usp=sharing)**.
 
 ---
 
