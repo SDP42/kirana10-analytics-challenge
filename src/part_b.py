@@ -144,7 +144,7 @@ def bridge(m0: str, m1: str) -> pd.DataFrame:
     rows = []
     # Discounts: FEST50 vs other coupons, each net of the gateway fee they save
     for name, mask in [
-        ("FEST50 coupon (Rs 150 flat)", lambda x: x.fest),
+        ("FEST50 coupon (₹150 flat)", lambda x: x.fest),
         ("Other coupons (SAVE30/WELCOME100)", lambda x: ~x.fest),
     ]:
         rows.append(
