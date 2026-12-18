@@ -253,7 +253,8 @@ ax.yaxis.set_major_formatter(mt.PercentFormatter(xmax=1 / 20, decimals=0))
 ax.set_ylabel("share of orders per ₹20 bin")
 ax.set_xlabel("Basket GMV (₹)")
 ax.set_title(
-    f"{MET['fest']['band_299_349_fest']:.0%} of FEST50 baskets sit at ₹299–349 (vs {MET['fest']['band_299_349_sep']:.0%} of orders before)"
+    f"{MET['fest']['band_299_349_fest']:.0%} of FEST50 baskets sit at ₹299–349 "
+    f"(vs {MET['fest']['band_299_349_sep']:.0%} of orders before)"
 )
 ax.legend(fontsize=8)
 save(fig, "05_fest_basket")
@@ -264,7 +265,7 @@ fig, ax = plt.subplots(figsize=(7.2, 3.0))
 y = range(len(av))
 ax.barh([i + 0.2 for i in y], av["conv_4.9"], 0.38, color=LIGHT, label="v4.9", edgecolor="white")
 ax.barh([i - 0.2 for i in y], av["conv_5.0"], 0.38, color=BLUE, label="v5.0", edgecolor="white")
-for i, (c, r) in enumerate(av.iterrows()):
+for i, (_city, r) in enumerate(av.iterrows()):
     ax.annotate(
         f"+{r.diff_pp:.2f} pp   (5.0 = {r['share_5.0']:.0%} of sessions)",
         (max(r["conv_4.9"], r["conv_5.0"]), i),
@@ -278,7 +279,8 @@ ax.set_xlim(0, av[["conv_4.9", "conv_5.0"]].max().max() * 1.55)
 ax.xaxis.set_major_locator(mt.MultipleLocator(2))
 ax.xaxis.set_major_formatter(mt.PercentFormatter(decimals=0))
 ax.set_title(
-    f"v5.0 converts better in all 7 cities; it only looks worse overall ({MET['app']['conv_50']:.2f}% vs {MET['app']['conv_49']:.2f}%)\n"
+    "v5.0 converts better in all 7 cities; it only looks worse overall "
+    f"({MET['app']['conv_50']:.2f}% vs {MET['app']['conv_49']:.2f}%)\n"
     "because it launched first in the low-conversion cities (Sep–Nov)",
     fontsize=10,
 )
