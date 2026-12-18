@@ -13,15 +13,13 @@ GMV growth (+82% April to November) is real, and the BI dashboard overstates Nov
 ```bash
 pip install -r requirements.txt
 # put the six competition CSVs in data/raw/Kirana10_Round1_Dataset/ (not redistributed here)
-python src/clean.py        # cleaning + cost model  -> data/clean/*.pkl, outputs/tables/cleaning_log.csv
-python src/part_a.py       # Part A answers         -> outputs/tables/part_a_answers.csv
-python src/part_b.py       # Part B analysis        -> outputs/tables/*.csv, metrics.json
-python src/charts.py       # report charts          -> outputs/charts/*.png
-python src/build_report.py # report                 -> report/report.html, report/<Team>_Round1.pdf
+python run_all.py              # clean -> Part A -> Part B -> charts -> report PDF (about 1 minute)
+pip install pytest && python -m pytest tests -q   # 7 checks: pinned Part A answers, bridges add up
 streamlit run dashboard/app.py
 ```
 
-Set `TEAM_NAME`, `TEAM_CODE`, `CODE_LINK` and `DASH_LINK` as environment variables before `build_report.py` to fill the answer-sheet header.
+Or step by step: `src/clean.py` → `src/part_a.py` → `src/part_b.py` → `src/charts.py` → `src/build_report.py`.
+Code style: `black` and `ruff` (settings in `pyproject.toml`).
 
 ## Cleaning decisions
 
@@ -43,6 +41,8 @@ src/part_b.py        reconciliation, exact margin bridge, verdict metrics, 90-da
 src/charts.py        static charts (zero-based axes, no dual axes)
 src/build_report.py  HTML + PDF report; every number read from outputs/tables
 dashboard/app.py     Streamlit dashboard (reads aggregated tables only)
+run_all.py           one-command rebuild
+tests/               output sanity checks (pytest)
 outputs/             generated tables and charts
 report/              generated report
 ```
