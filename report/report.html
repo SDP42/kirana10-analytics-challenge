@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>TeamName_Round1</title><style>
+@page { size: A4; margin: 13mm 13mm 12mm 13mm; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #191919; font-size: 9.3pt; line-height: 1.38; margin: 0; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+h1 { font-size: 20pt; margin: 2mm 0 3mm; letter-spacing: -0.3px; }
+h2 { font-size: 13.5pt; margin: 0 0 3mm; padding-bottom: 2mm; border-bottom: 2px solid #191919; }
+h2 span { background: #257de0; color: #fff; font-size: 9pt; padding: 1px 6px; border-radius: 3px; margin-right: 6px; vertical-align: 2px; }
+h3 { font-size: 10pt; margin: 3mm 0 1mm; }
+.kicker { color: #666; text-transform: uppercase; letter-spacing: 1px; font-size: 8pt; }
+.lede { font-size: 10.6pt; line-height: 1.45; }
+p, ul, ol { margin: 1.5mm 0; } li { margin: 0.8mm 0; } ul, ol { padding-left: 5mm; }
+figure { margin: 2mm 0; text-align: center; } figure img { max-width: 100%; max-height: 82mm; }
+figure.tall img { max-height: 112mm; width: 92%; }
+figcaption { font-size: 8pt; color: #666; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 8.6pt; }
+th { text-align: left; background: #f1f3f7; font-weight: 600; padding: 1.6mm 2mm; border-bottom: 1px solid #ccc; }
+td { padding: 1.3mm 2mm; border-bottom: 1px solid #e8e8e8; vertical-align: top; }
+table.small { font-size: 7.6pt; } table.small td, table.small th { padding: 1mm 1.4mm; }
+table.num td:not(:first-child), table.num th:not(:first-child) { text-align: right; white-space: nowrap; }
+tr.tot td { font-weight: 700; border-top: 1.5px solid #191919; }
+td.neg { color: #c62828; font-weight: 600; } td.pos { color: #1a5fb4; font-weight: 600; }
+.answer h1 { margin-top: 0; } .meta { font-size: 9.5pt; margin-bottom: 4mm; }
+table.ans { font-size: 9.6pt; } table.ans td { padding: 2.6mm 2.4mm; } table.ans td.v { font-weight: 600; font-family: Menlo, monospace; font-size: 8.8pt; }
+.note { font-size: 8pt; color: #555; } .method { font-size: 8.4pt; background: #f7f7f7; padding: 2mm 3mm; border-radius: 3px; }
+.sum td:first-child { width: 27%; font-weight: 600; } .sum td:last-child { width: 15%; white-space: nowrap; font-weight: 600; }
+.verdict { padding: 2.2mm 3mm; border-radius: 4px; margin: 1mm 0 2mm; font-size: 9.6pt; }
+.verdict.neg { background: #fdecec; border-left: 4px solid #ec4647; } .verdict.pos { background: #e8f1fc; border-left: 4px solid #257de0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.conf td:first-child { width: 22%; font-weight: 600; } .conf td:nth-child(2) { width: 13%; }
+.plan td:nth-child(2) { white-space: nowrap; width: 16%; } .plan td:first-child { width: 30%; }
+code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; padding: 0 2px; }
+</style></head>
+<body>
+<section class="page answer">
+  <h1>Answer sheet</h1>
+  <p class="meta"><b>Team name:</b> TeamName &nbsp;·&nbsp; <b>Team code:</b> &nbsp; &nbsp;·&nbsp;
+  <b>Code link:</b> github.com/SDP42/kirana10-analytics-challenge</p>
+  <table class="ans"><thead><tr><th>Q</th><th>What to give</th><th>Our answer</th></tr></thead><tbody>
+  <tr><td><b>A1</b></td><td>Clean delivered orders (integer)</td><td class='v'>473,660</td></tr><tr><td><b>A2</b></td><td>October 2026 net revenue (₹)</td><td class='v'>₹24,441,777</td></tr><tr><td><b>A3</b></td><td>CM per order: Sep 2026 · Nov 2026 (₹)</td><td class='v'>₹18.13 · −₹69.92</td></tr><tr><td><b>A4</b></td><td>July cohort size · 30-day repeat %</td><td class='v'>7,297 · 71.50%</td></tr><tr><td><b>A5</b></td><td>Repeat % late first order · on-time first order</td><td class='v'>58.52% · 71.75%</td></tr><tr><td><b>A6</b></td><td>store_id · first week above 25% (Monday)</td><td class='v'>B03 · 2026-09-07</td></tr><tr><td><b>A7</b></td><td>rider_ids · accounts · ₹ refunded</td><td class='v'>RD1598, RD6214, RD8567, RD9255 · 126 · ₹2,064,098</td></tr><tr><td><b>A8</b></td><td>Conv % v4.9 · v5.0 · within-city diff (pp) · better/worse</td><td class='v'>10.227% · 7.731% · +0.736 pp · better</td></tr><tr><td><b>A9</b></td><td>% by existing customers · avg gmv Aug–Sep · Oct–Nov</td><td class='v'>67.31% · ₹432.09 · ₹388.13</td></tr><tr><td><b>A10</b></td><td>CAC google · meta · referral · influencer · cheapest · most expensive</td><td class='v'>₹224.82 · ₹181.06 · ₹115.74 · ₹3711.42 · referral · influencer</td></tr>
+  </tbody></table>
+  <p class="note">All answers use clean data: exact duplicate rows removed (2,886), QA accounts and lab store S000 removed,
+  Pune stores P01–P03 converted from paise to rupees from 15 Sep 2026 (new POS), every date in IST (UTC+5:30), weeks start Monday.
+  A7 group = riders whose refund rate is &gt;5 standard deviations above the fleet, and the accounts with near-total (&gt;45% of basket)
+  refunds on their deliveries. Those accounts are exactly every account created on 9 shared phones, so two independent signals agree.
+  Reproduce with <code>python src/clean.py && python src/part_a.py</code>.</p>
+</section>
+
+<section class="page">
+  <div class="kicker">Board report · Kirana10 · data 1 Apr – 30 Nov 2026</div>
+  <h1>We are paying customers to split their baskets</h1>
+  <p class="lede">November GMV of ₹3.53 Cr is real, and the dashboard is only 4.7% too high.
+  But GMV is the wrong scoreboard. Contribution margin went from <b>₹13.6 lakh</b> in April to <b>−₹62.3 lakh</b> in November,
+  and 74% of November orders lost money. One decision explains 93% of the collapse: a flat ₹150 FEST50 coupon
+  on a ₹299 minimum basket. It did not create demand. Existing customers spent the same, cut their baskets to just above ₹299 and
+  ordered more often to claim it again.</p>
+
+  <table class="sum">
+  <thead><tr><th>CEO question</th><th>Answer</th><th>₹ at stake / month</th></tr></thead><tbody>
+  <tr><td>1. How much growth is real? Can I trust the dashboard?</td>
+      <td>Order and GMV growth is real (+82% GMV on clean data). The dashboard counts duplicates, test and cancelled orders,
+      which adds ₹17.6 lakh in November and ₹1.04 Cr over 8 months. The bigger problem is the metric: net revenue grew only
+      +41% and CM turned negative.</td><td>₹17.6 lakh overstated</td></tr>
+  <tr><td>2. Why did CM per order collapse?</td>
+      <td>+₹18.13 → −₹69.92 per order (Sep → Nov). FEST50 −₹82.17, smaller baskets −₹7.75, slower deliveries −₹1.48;
+      partly offset by fewer other coupons and refunds.</td><td>−₹78.4 lakh</td></tr>
+  <tr><td>3. Is v5.0 hurting conversion?</td>
+      <td><b>No, do not roll back.</b> It converts +0.74 pp better in all 7 cities. It only looks worse overall because
+      it launched first in the three lowest-converting cities (Simpson's paradox).</td><td>+₹5.4 lakh</td></tr>
+  <tr><td>4. Are Hyderabad refunds "just noise"?</td>
+      <td><b>No, it is fraud.</b> 126 accounts on 9 phones and 4 riders at H02/H03 took ₹20.6 lakh
+      in "item missing" refunds since August, 69% of all refunds in that period.</td><td>+₹6.9 lakh</td></tr>
+  <tr><td>5. Where should the next marketing rupee go?</td>
+      <td>Referral (₹116 per sign-up), with device checks. Customers from every channel behave the same,
+      so CAC decides. Stop influencer: ₹3,711 per sign-up in October.</td><td>+₹3.3 lakh</td></tr>
+  <tr><td>6. What do we do in the next 90 days?</td>
+      <td>Five ranked actions (page 10) worth about <b>₹79 lakh a month</b>, enough to take November's −₹62 lakh CM to roughly
+      ₹16 lakh.</td><td><b>+₹79 lakh</b></td></tr>
+  </tbody></table>
+  <figure class=""><img src="../outputs/charts/02_total_cm.png"></figure>
+</section>
+
+<section class="page">
+  <h2><span>Q1</span> Can we trust the dashboard? The level is a bit high; the growth story is wrong</h2>
+  <p>We rebuilt the dashboard from the raw orders file. It matches the CEO's figures exactly (₹2.040 Cr Apr,
+  ₹3.702 Cr Nov) when it sums <b>every row</b>: ingestion-retry duplicates, QA/lab test orders and cancelled orders.
+  Removing them takes November to ₹3.527 Cr.</p>
+  <table class="num small"><thead><tr><th>IST month</th><th>Dashboard GMV</th><th>− duplicates</th><th>− test orders</th><th>− cancelled</th>
+  <th>Clean GMV</th><th>Dash. orders</th><th>Clean orders</th><th>Net revenue</th><th>Total CM</th></tr></thead><tbody><tr><td>Apr</td><td>₹2.040 Cr</td><td>−₹1.3 lakh</td><td>−₹0.6 lakh</td><td>−₹8.0 lakh</td><td><b>₹1.942 Cr</b></td><td>47,886</td><td><b>45,572</b></td><td>₹1.90 Cr</td><td>₹13.6 lakh</td></tr><tr><td>May</td><td>₹2.043 Cr</td><td>−₹1.1 lakh</td><td>−₹1.0 lakh</td><td>−₹8.0 lakh</td><td><b>₹1.943 Cr</b></td><td>47,988</td><td><b>45,627</b></td><td>₹1.89 Cr</td><td>₹12.9 lakh</td></tr><tr><td>Jun</td><td>₹2.058 Cr</td><td>−₹1.2 lakh</td><td>−₹1.2 lakh</td><td>−₹8.2 lakh</td><td><b>₹1.952 Cr</b></td><td>48,543</td><td><b>46,042</b></td><td>₹1.90 Cr</td><td>₹12.3 lakh</td></tr><tr><td>Jul</td><td>₹2.266 Cr</td><td>−₹1.3 lakh</td><td>−₹1.3 lakh</td><td>−₹8.7 lakh</td><td><b>₹2.153 Cr</b></td><td>53,192</td><td><b>50,518</b></td><td>₹2.09 Cr</td><td>₹13.0 lakh</td></tr><tr><td>Aug</td><td>₹2.515 Cr</td><td>−₹1.6 lakh</td><td>−₹1.7 lakh</td><td>−₹9.8 lakh</td><td><b>₹2.384 Cr</b></td><td>58,681</td><td><b>55,624</b></td><td>₹2.31 Cr</td><td>₹12.9 lakh</td></tr><tr><td>Sep</td><td>₹2.649 Cr</td><td>−₹1.6 lakh</td><td>−₹1.9 lakh</td><td>−₹10.0 lakh</td><td><b>₹2.514 Cr</b></td><td>61,528</td><td><b>58,386</b></td><td>₹2.44 Cr</td><td>₹10.6 lakh</td></tr><tr><td>Oct</td><td>₹3.428 Cr</td><td>−₹2.0 lakh</td><td>−₹2.4 lakh</td><td>−₹13.7 lakh</td><td><b>₹3.246 Cr</b></td><td>87,434</td><td><b>82,858</b></td><td>₹2.44 Cr</td><td>−₹61.5 lakh</td></tr><tr><td>Nov</td><td>₹3.702 Cr</td><td>−₹2.0 lakh</td><td>−₹0.9 lakh</td><td>−₹14.7 lakh</td><td><b>₹3.527 Cr</b></td><td>93,414</td><td><b>89,033</b></td><td>₹2.68 Cr</td><td>−₹62.3 lakh</td></tr></tbody></table>
+  <figure class=""><img src="../outputs/charts/01_dashboard_vs_clean.png"></figure>
+  <div class="two">
+  <div><h3>Data problems (fixed, ₹ quantified)</h3><ul>
+   <li><b>Duplicates:</b> 2,886 exact copies from pipeline retries: ₹12.1 lakh of phantom GMV over 8 months.</li>
+   <li><b>Test orders:</b> QA accounts and lab store S000: ₹11.0 lakh. Note that 758 QA orders were placed at <i>real</i> stores, so filtering S000 alone is not enough.</li>
+   <li><b>Cancelled orders</b> counted as sales: ₹0.81 Cr, the largest gap.</li>
+   <li><b>Paise:</b> Pune P01–P03 switched POS on 15 Sep and record paise. A naive sum of the file shows November GMV at
+   ₹39.9 Cr, 11× reality; the dashboard handles this correctly, but any analyst pulling raw data would not.</li>
+   <li><b>Time zone:</b> UTC month-end orders after 18:30 move into the next IST month: up to ₹5 lakh shifts across a month boundary.</li>
+  </ul></div>
+  <div><h3>Business reality the dashboard hides</h3><ul>
+   <li>Clean orders grew <b>+95%</b> and GMV <b>+82%</b>, so growth is real. But net revenue grew only <b>+41%</b>: in November ₹86 lakh of GMV was given back as discounts.</li>
+   <li>₹0.45 Cr of November GMV (13%) comes from 4 stores opened in 2026, not from existing stores growing.</li>
+   <li>Total CM: ₹13.6 lakh in April, ₹10.6 lakh in Sept, <b>−₹62.3 lakh</b> in November.</li>
+   <li><b>Fix:</b> report delivered, de-duplicated, non-test orders in IST, and put <b>net revenue and CM</b> next to GMV.</li>
+  </ul></div></div>
+</section>
+
+<section class="page">
+  <h2><span>Q2</span> Why CM per order fell from +₹18.13 to −₹69.92</h2>
+  <figure class="tall"><img src="../outputs/charts/03_bridge_sep_nov.png"></figure>
+  <table class="num"><thead><tr><th>Cause (Sep → Nov)</th><th>₹ / order</th><th>₹ / month at Nov volume</th><th>Share of the fall</th></tr></thead>
+  <tbody><tr><td>September CM per order</td><td>+₹18.13</td><td></td><td></td></tr><tr><td>FEST50 coupon (Rs 150 flat)</td><td class='neg'>−₹82.17</td><td>−₹73.2 lakh</td><td>93%</td></tr><tr><td>Other coupons (SAVE30/WELCOME100)</td><td class='pos'>+₹2.14</td><td>₹1.9 lakh</td><td>—</td></tr><tr><td>Smaller baskets (gross margin on GMV)</td><td class='neg'>−₹7.75</td><td>−₹6.9 lakh</td><td>9%</td></tr><tr><td>Delivery / small-cart fees</td><td class='neg'>−₹0.49</td><td>−₹0.4 lakh</td><td>1%</td></tr><tr><td>Slower delivery, whole network (+min/order)</td><td class='neg'>−₹1.48</td><td>−₹1.3 lakh</td><td>2%</td></tr><tr><td>B03 store breakdown (excess minutes)</td><td class='pos'>+₹0.04</td><td>₹0.0 lakh</td><td>—</td></tr><tr><td>Refund-abuse ring (Hyderabad)</td><td class='pos'>+₹1.37</td><td>₹1.2 lakh</td><td>—</td></tr><tr><td>Normal refunds</td><td class='pos'>+₹0.28</td><td>₹0.3 lakh</td><td>—</td></tr>
+  <tr class="tot"><td>November CM per order</td><td>−₹69.92</td><td>−₹78.4 lakh vs Sep rate</td><td>100%</td></tr></tbody></table>
+  <p class="method"><b>How the bridge is built (exact, no residual).</b> CM per order is an average of finance's line items, so the change in each line's
+  average adds up exactly to the change in CM. Each line is then split by cause: discount into FEST50 vs other coupons; refunds into ring accounts vs everyone else;
+  rider minutes into the network-wide trend vs B03's excess over the network. The 1.8% gateway fee is charged on net revenue, so each cause carries its own gateway effect
+  (for example FEST50's ₹83.40 of discount per order is shown net of the ₹1.23 of gateway fee it saves).</p>
+  <ul>
+   <li><b>FEST50 is 93% of the fall.</b> It sits on 56% of November orders at ₹150 each. A FEST50 order earns
+   <b>−₹120.51</b> CM; even a full-price order now earns only −₹10.19, because baskets shrank.</li>
+   <li><b>Smaller baskets (−₹7.75)</b> are FEST50's second cost: average GMV fell from ₹431 to ₹396 as customers trimmed baskets to the ₹299 threshold (page 5).</li>
+   <li><b>Slower delivery (−₹1.48):</b> average minutes rose from 10.53 to 11.49 across the network as volume jumped 52%. B03 was already broken in September, so it barely moves this bridge (it matters for customers, page 8).</li>
+   <li><b>Refunds help a little</b> Sep → Nov only because the ring peaked in Sept–Oct. Against April the ring costs <b>−₹7.32 per order</b> (appendix bridge), the second-biggest cause of the slide before FEST50.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <h2><span>Verdict</span> FEST50: stop the blanket coupon. It splits baskets instead of growing demand</h2>
+  <div class="verdict neg">FEST50 cost ₹144.4 lakh in Oct–Nov and produced little or no extra spend. Confidence: <b>high</b>.
+  Three independent signals agree, and the result is consistent across cohorts.</div>
+  <figure class=""><img src="../outputs/charts/04_fest_splitting.png"></figure>
+  <div class="two"><div><ul>
+   <li><b>67.3% of FEST50 orders</b> went to customers who were already buying before October (A9). The coupon mostly subsidised existing demand.</li>
+   <li>For customers acquired Apr–Jul, <b>spend per buyer did not rise</b>: ₹990 a month before vs ₹960 during FEST50.
+   <b>Orders per buyer rose</b> 2.33 → 2.55 and <b>basket size fell</b> ₹426 → ₹376.
+   Same money, cut into more coupon-eligible orders. Existing FEST50 users' basket fell from ₹432.09 to ₹388.13 (A9).</li>
+   <li>Month-on-month buyer retention did not move (61.4% Jun–Sep average vs 61.8% Oct, 60.5% Nov), so the coupon did not bring lapsed customers back either.</li>
+  </ul></div><div><ul>
+   <li><b>46% of FEST50 baskets</b> sit between ₹299 and ₹349, against 13% of orders before. That bunching is customers trimming baskets to the threshold.</li>
+   <li>About <b>7,121 extra orders</b> in November carried the same GMV at September's basket size. Each needs its own rider trip and packaging: ₹3.9 lakh a month, on top of the discount.</li>
+   <li>The only plausible upside: organic sign-ups rose from 3,406 (Sep) to 4,870/month. Even if all +1,464 were due to FEST50, at referral's CAC that is worth ~₹1.7 lakh against a ₹73.2 lakh monthly cost.</li>
+  </ul></div></div>
+  <figure class=""><img src="../outputs/charts/05_fest_basket.png"></figure>
+</section>
+
+<section class="page">
+  <h2><span>Verdict</span> App v5.0: the product team is wrong. Keep it and finish the rollout</h2>
+  <div class="verdict pos">v5.0 lifts conversion by <b>+0.736 pp</b> (weighted by v5.0 sessions), and it is better in <b>7 of 7</b> cities.
+  Confidence: <b>high</b>. The gain is consistent in every city (+0.67 to +0.77 pp), and both versions ran side by side on the same days.</div>
+  <figure class=""><img src="../outputs/charts/06_app_simpson.png"></figure>
+  <table class="num"><thead><tr><th>City (Sep–Nov)</th><th>v4.9 conversion</th><th>v5.0 conversion</th><th>Difference (pp)</th><th>v5.0 share of sessions</th></tr></thead><tbody><tr><td>Bengaluru</td><td>11.165%</td><td>11.874%</td><td class='pos'>+0.709</td><td>12%</td></tr><tr><td>Mumbai</td><td>10.598%</td><td>11.336%</td><td class='pos'>+0.738</td><td>12%</td></tr><tr><td>Delhi</td><td>10.083%</td><td>10.800%</td><td class='pos'>+0.717</td><td>12%</td></tr><tr><td>Hyderabad</td><td>9.611%</td><td>10.357%</td><td class='pos'>+0.746</td><td>12%</td></tr><tr><td>Pune</td><td>6.078%</td><td>6.852%</td><td class='pos'>+0.774</td><td>85%</td></tr><tr><td>Jaipur</td><td>4.808%</td><td>5.560%</td><td class='pos'>+0.752</td><td>85%</td></tr><tr><td>Lucknow</td><td>4.337%</td><td>5.010%</td><td class='pos'>+0.673</td><td>85%</td></tr>
+  <tr class="tot"><td>All cities pooled</td><td>10.227%</td><td>7.731%</td><td class="neg">-2.496</td><td></td></tr></tbody></table>
+  <ul>
+   <li><b>Why the pooled number misleads:</b> v5.0 went to ~85% of sessions in Pune, Jaipur and Lucknow, where any app converts at 4–7%, but only ~12% in the four big metros
+   that convert at 10–11%. Pooling compares cities, not app versions (Simpson's paradox).</li>
+   <li><b>Rolling back</b> would lose about 16,540 app orders a month. <b>Rolling v5.0 out</b> to the 88% of metro sessions still on 4.9 would add about
+   29,587 orders a month: worth ₹5.4 lakh/month at September's ₹18 CM per order once pricing is fixed (zero or negative while FEST50 runs).</li>
+   <li><b>Caveat:</b> session data comes from the analytics tool, not the orders database (counts differ), so we use it only for conversion. The rollout was not randomised, so keep a 4.9 holdback during the remaining rollout to confirm.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <h2><span>Verdict</span> Hyderabad refunds are not noise: an organised ring with inside help</h2>
+  <div class="verdict neg">126 customer accounts and 4 riders (RD1598, RD6214, RD8567, RD9255) took <b>₹20,64,098</b> in refunds,
+  about ₹6.8 lakh a month now. Confidence: <b>high</b>. Device, rider and refund signals each identify the same group on their own.</div>
+  <figure class=""><img src="../outputs/charts/07_refunds.png"></figure>
+  <div class="two"><div><ul>
+   <li><b>Riders:</b> 4 riders at H02 and H03 have a <b>28%</b> refund rate on their deliveries vs <b>3.0%</b> for the other 346 riders (more than 8 standard deviations out).</li>
+   <li><b>Accounts:</b> all 126 accounts were created on just <b>9 phones</b> (5 to 22 accounts per phone), all in Hyderabad, all signed up from 2026-08-05.
+   84% of their orders were delivered by the 4 riders, far beyond chance.</li>
+   <li><b>Pattern:</b> 100% of their refunds are "item_missing", averaging 66% of the basket and often 100%.
+   Rider confirms a short delivery and the account claims it back.</li>
+  </ul></div><div><ul>
+   <li><b>Scale:</b> 69% of all refunds paid since August. It took H02/H03 refund rates to 9.8% of orders vs 2.9% elsewhere.</li>
+   <li><b>Every ring order loses money:</b> these accounts ran −₹6.9 lakh a month of CM in Oct–Nov. Blocking them is pure gain.</li>
+   <li><b>Marketing paid for some of them:</b> 58 came through referral and 24 through Meta ads. Referral bonuses need device checks.</li>
+   <li><b>Benign check:</b> one other phone hosts 7 Hyderabad accounts. They have zero refunds, so we treat them as a household and keep them out of the group.</li>
+  </ul></div></div>
+  <p class="method"><b>Action this week:</b> suspend the 126 accounts and the 4 riders pending investigation; for "item_missing" claims above ₹200 or from a phone with more than 3 accounts,
+  require a photo at delivery; alert when any rider's weekly refund rate exceeds 3× the city average.</p>
+</section>
+
+<section class="page">
+  <h2><span>Verdict</span> Store operations: one broken store, and a network that is slowing down</h2>
+  <div class="verdict neg">B03 has been late on 69% of deliveries in November (network 5.7%). It broke in the week of 7 Sep and has not recovered.
+  Confidence on the size: <b>high</b>. Confidence on the cause: <b>medium</b>, because picker headcount history is not kept.</div>
+  <figure class=""><img src="../outputs/charts/08_b03_weekly.png"></figure>
+  <table class="num small"><thead><tr><th>Store (Nov)</th><th>City</th><th>Orders</th><th>Late share</th><th>Avg min</th><th>Pickers today</th><th>Orders/picker/day</th><th>CM/order</th><th>Refund/order</th></tr></thead><tbody><tr><td>B03</td><td>Bengaluru</td><td>3,102</td><td>68.6%</td><td>17.8</td><td>7</td><td>14.8</td><td>−₹74.93</td><td>+₹4.65</td></tr><tr><td>J02</td><td>Jaipur</td><td>2,661</td><td>6.7%</td><td>11.4</td><td>12</td><td>7.4</td><td>−₹62.29</td><td>+₹2.72</td></tr><tr><td>H04</td><td>Hyderabad</td><td>2,104</td><td>6.5%</td><td>11.3</td><td>15</td><td>4.7</td><td>−₹58.35</td><td>+₹2.62</td></tr><tr><td>M01</td><td>Mumbai</td><td>4,044</td><td>6.1%</td><td>11.4</td><td>16</td><td>8.4</td><td>−₹64.54</td><td>+₹3.26</td></tr><tr><td>H03</td><td>Hyderabad</td><td>4,392</td><td>6.1%</td><td>11.3</td><td>15</td><td>9.8</td><td>−₹125.80</td><td>+₹74.48</td></tr><tr><td>H01</td><td>Hyderabad</td><td>3,770</td><td>6.1%</td><td>11.3</td><td>13</td><td>9.7</td><td>−₹63.67</td><td>+₹2.56</td></tr></tbody></table>
+  <ul>
+   <li><b>Lateness costs customers, not just rider pay.</b> First-time buyers whose first order was late came back within 30 days <b>58.52%</b> of the time vs <b>71.75%</b> on time:
+   a <b>13.2 pp</b> retention loss (A5). In November 437 of B03's 630 new buyers had a late first order.</li>
+   <li><b>Probable cause: capacity.</b> B03 has the fewest pickers in the network today (7) and handles 14.8 orders per picker per day vs a 9.0 median.
+   The data cannot show when headcount changed, so the first step is to check B03's roster around 7 Sep.</li>
+   <li><b>The whole network is slipping:</b> average delivery time rose from 10.53 to 11.49 min and late share from 4.9% to 7.9% as orders grew 52% in two months.
+   That costs ₹1.3 lakh/month in rider pay before the retention effect.</li>
+   <li><b>Store P&amp;L is not the issue:</b> outside B03 and the ring stores H02/H03, every store's November CM per order sits in a narrow −₹65.51 to −₹58.35 band.
+   The loss is company-wide pricing, not individual stores, so closing stores would not fix it. New stores (B05, H04, L02, M05) perform like old ones.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <h2><span>Verdict</span> Marketing: the next rupee goes to referral; stop influencer</h2>
+  <div class="verdict pos">Referral buys a customer for <b>₹115.74</b>, influencer for <b>₹3,711.42</b> (32× more) in October, and the customers are the same.
+  Confidence: <b>medium-high</b>. CAC is exact, but last-touch attribution in <code>acquisition_channel</code> may over-credit paid channels.</div>
+  <figure class=""><img src="../outputs/charts/09_cac.png"></figure>
+  <table class="num"><thead><tr><th>Channel</th><th>CAC Oct</th><th>CAC Nov</th><th>Spend Nov</th><th>Orders in first 60 days*</th><th>GMV in first 60 days*</th><th>Ring accounts*</th></tr></thead>
+  <tbody><tr><td>referral</td><td>₹115.74</td><td>₹114.90</td><td>₹2.4 lakh</td><td>4.70</td><td>₹2,000</td><td>22</td></tr><tr><td>meta_ads</td><td>₹181.06</td><td>₹175.88</td><td>₹4.2 lakh</td><td>4.66</td><td>₹1,875</td><td>8</td></tr><tr><td>google_ads</td><td>₹224.82</td><td>₹218.78</td><td>₹6.5 lakh</td><td>4.56</td><td>₹1,806</td><td>0</td></tr><tr><td>influencer</td><td>₹3,711.42</td><td>₹1,311.32</td><td>₹3.6 lakh</td><td>4.47</td><td>₹1,806</td><td>0</td></tr><tr><td>organic</td><td>—</td><td>—</td><td>—</td><td>4.69</td><td>₹1,909</td><td>17</td></tr></tbody></table>
+  <p class="note">*September 2026 sign-ups, the first month in which all channels ran, so every channel is compared over the same calendar window. Ring accounts are excluded from the order and GMV averages.</p>
+  <ul>
+   <li><b>Channel quality is flat:</b> customers from every channel place 4.5–4.7 orders and spend ₹1,800–2,000 in their first 60 days. When quality is equal, the cheapest channel wins.</li>
+   <li><b>Influencer</b> started in September and spent ₹9.6 lakh in October for 259 sign-ups. Buying November's 272 influencer sign-ups through referral instead would cost
+   ₹0.3 lakh rather than ₹3.6 lakh: <b>₹3.3 lakh saved every month</b>.</li>
+   <li><b>Referral needs a guardrail.</b> It is the channel the ring used most (58 of 126 accounts). Pay the referral bonus only after a first delivered order from a phone not seen before.</li>
+   <li><b>Organic is 40% of all sign-ups.</b> Paid sign-ups track spend almost one-for-one (CAC flat month to month), so there is no sign of saturation in Google or Meta yet; scale them only once CM per order is positive.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <h2><span>Q6</span> The 90-day plan: five actions, ranked by monthly ₹ impact</h2>
+  <table class="plan"><thead><tr><th>Action</th><th>₹ / month (Nov run-rate)</th><th>How we measure it</th></tr></thead><tbody><tr><td><b>1. Replace blanket FEST50 with a capped, targeted offer</b></td><td class='pos'>+₹63.2 lakh</td><td>Discount Rs/order and FEST share weekly; GMV per buyer must hold (~Rs 950/month); 10% holdout cell to read true incrementality; CM/order > Rs 0 by week 4</td></tr><tr><td><b>2. Shut the Hyderabad refund ring; add refund controls</b></td><td class='pos'>+₹6.9 lakh</td><td>H02/H03 refund rate back to network ~3%; item_missing refunds per rider per week; refund Rs per order</td></tr><tr><td><b>3. Finish the v5.0 rollout to every city (no rollback)</b></td><td class='pos'>+₹5.4 lakh</td><td>Staged city rollout with 4.9 holdback; same-city conversion 5.0 vs 4.9 daily; orders/session</td></tr><tr><td><b>4. Move influencer budget to referral, with device checks</b></td><td class='pos'>+₹3.3 lakh</td><td>CAC by channel monthly; sign-ups per Rs 1 lakh; share of new accounts on an already-seen device_id</td></tr><tr><td><b>5. Fix B03 and add picker capacity where minutes are rising</b></td><td class='pos'>+₹1.6 lakh</td><td>B03 weekly late share < 6%; network avg minutes back to 10.5; 30-day repeat of first-time buyers</td></tr>
+  <tr class="tot"><td>Total, net of the ₹1.6 lakh overlap between actions 1 and 2</td><td class="pos">+₹78.6 lakh</td>
+  <td>Company CM moves from −₹62.3 lakh (Nov) to about ₹16.4 lakh a month.</td></tr></tbody></table>
+  <div class="two"><div>
+  <h3>What each action means on Monday</h3><ol>
+   <li><b>FEST50.</b> End the blanket ₹150 coupon at the next campaign boundary. Replace it with a capped budget (≤ ₹10 lakh/month) for a percentage discount on baskets
+   ≥ ₹599, limited to new customers and customers lapsed 30+ days, with one use per phone. Saving = ₹73.2 lakh net cost removed − ₹10 lakh budget.
+   Keep a 10% holdout so the next campaign's incrementality is measured, not assumed.</li>
+   <li><b>Refund ring.</b> Suspend the 126 accounts and 4 riders today; photo proof for large "item_missing" claims; weekly rider refund-rate alerts. Saving = the ring's negative CM.</li>
+   <li><b>v5.0.</b> Cancel the rollback. Roll out city by city with a 4.9 holdback. Value assumes September's ₹18 CM per order on the extra orders, so it only counts once action 1 is done.</li>
+   <li><b>Marketing.</b> Move influencer money to referral and add device checks to the referral bonus.</li>
+   <li><b>Operations.</b> Audit B03's roster from 7 Sep and restore picker headcount; promise 15 minutes at B03 until late share is below 6%.
+   Add pickers in stores above 12 orders per picker per day. Saving counts rider minutes only; the retention gain (13 pp on late first orders) comes on top.</li>
+  </ol></div><div>
+  <h3>Monday dashboard (replaces GMV-only view)</h3><ul>
+   <li>Clean delivered orders and GMV (IST, de-duplicated, no test data)</li>
+   <li><b>Net revenue and CM per order</b>, weekly, with the bridge</li>
+   <li>Discount per order by coupon; share of baskets within ₹50 of any coupon threshold</li>
+   <li>Refund rate by store and by rider; accounts per device</li>
+   <li>Late share and avg minutes by store; orders per picker</li>
+   <li>Conversion by app version <i>within</i> city</li>
+   <li>CAC by channel, and 60-day orders per new customer</li>
+  </ul>
+  <h3>Data fixes (engineering, week 1)</h3><ul>
+   <li>Idempotent ingestion keyed on order_id (stops duplicates)</li>
+   <li>Normalise POS amounts to rupees at source; flag the currency unit</li>
+   <li>Exclude QA accounts and S000 in the warehouse layer</li>
+   <li>Keep a daily history of picker headcount</li>
+  </ul></div></div>
+</section>
+
+<section class="page">
+  <h2>How sure are we, and what we assumed</h2>
+  <table class="conf"><thead><tr><th>Finding</th><th>Confidence</th><th>Why</th></tr></thead><tbody>
+   <tr><td>Dashboard rebuild and gaps</td><td>High</td><td>Our rebuild matches the CEO's two numbers to 4 significant figures; every gap item is counted row by row.</td></tr>
+   <tr><td>Margin bridge</td><td>High</td><td>Exact algebra on finance's cost model; the bars add up with zero residual (checked in code).</td></tr>
+   <tr><td>FEST50 adds no demand</td><td>High</td><td>Flat spend per buyer, flat retention and threshold bunching all agree. Not a randomised test, so the next campaign gets a holdout.</td></tr>
+   <tr><td>v5.0 is better</td><td>High</td><td>Same sign and size (+0.67 to +0.77 pp) in all 7 cities over 3 months; rollout not randomised.</td></tr>
+   <tr><td>Refund ring membership</td><td>High</td><td>Device clustering and rider/refund outliers identify the same 126 accounts independently.</td></tr>
+   <tr><td>B03 cause = picker capacity</td><td>Medium</td><td>Lowest pickers and highest load today, but no headcount history.</td></tr>
+   <tr><td>Channel ranking</td><td>Medium-high</td><td>CAC is exact; attribution is last-touch as recorded by marketing.</td></tr>
+   <tr><td>90-day ₹ impacts</td><td>Medium</td><td>November run-rate; assume no change in order volume except where stated. Action 3 is valued at September CM per order.</td></tr>
+  </tbody></table>
+  <h3>Assumptions and definitions</h3><ul>
+   <li>"Clean": exact duplicate rows dropped (all 2,886 duplicates share an order_id, so no order is lost); QA accounts and S000 removed from orders,
+   customers and sign-up counts; P01–P03 amounts ÷100 from 15 Sep 2026 00:00 IST (the switch is clean: no rupee-scale order after, no paise-scale order before).</li>
+   <li>All months, weeks (Monday start) and days in IST. Refunds are counted in the <b>order's</b> month (finance rule). No refunds exist on cancelled or duplicate orders.</li>
+   <li>A4/A5: cohort = non-QA accounts signed up on/after 1 Apr 2026 IST; "next order" = the customer's second clean delivered order; repeat = within 720 hours of the first.</li>
+   <li>A8 within-city difference = Σ(diff × v5.0 sessions) / Σ v5.0 sessions over the 7 cities, 1 Sep – 30 Nov.</li>
+   <li>A9 "existing" = had a clean delivered order before 1 Oct 2026 IST; their average gmv is pooled over all their delivered orders in each window.</li>
+   <li>A10 sign-ups = non-QA accounts with signup in October IST, whether or not they ordered.</li>
+   <li>WELCOME100 multi-account abuse was checked and is minor: 309 extra welcome coupons on shared phones (≈₹0.3 lakh in total).</li>
+  </ul>
+  <h3>Cleaning log</h3>
+  <table class="num small"><tbody><tr><td>orders: raw rows</td><td>498,666</td></tr><tr><td>orders: exact duplicate rows removed</td><td>2,886</td></tr><tr><td>orders: Pune POS rows converted paise -> rupees</td><td>21,321</td></tr><tr><td>orders: test rows (QA account or S000)</td><td>2,532</td></tr><tr><td>orders: clean rows (all statuses)</td><td>493,248</td></tr><tr><td>orders: clean delivered</td><td>473,660</td></tr></tbody></table>
+</section>
+
+<section class="page">
+  <h2>Appendix: the slide started before FEST50</h2>
+  <p>From April to September, CM per order fell from +₹29.78 to +₹18.13, mostly because of the refund ring (from August) and rising WELCOME100 use.
+  The April → November bridge puts the ring as the second-largest cause after FEST50.</p>
+  <figure class="tall"><img src="../outputs/charts/03b_bridge_apr_nov.png"></figure>
+  <table class="num"><thead><tr><th>Cause (Apr → Nov)</th><th>₹ / order</th></tr></thead><tbody>
+  <tr><td>April CM per order</td><td>+₹29.78</td></tr><tr><td>FEST50 coupon (Rs 150 flat)</td><td class='neg'>−₹82.17</td></tr><tr><td>Other coupons (SAVE30/WELCOME100)</td><td class='neg'>−₹1.35</td></tr><tr><td>Smaller baskets (gross margin on GMV)</td><td class='neg'>−₹6.76</td></tr><tr><td>Delivery / small-cart fees</td><td class='neg'>−₹0.46</td></tr><tr><td>Slower delivery, whole network (+min/order)</td><td class='neg'>−₹1.48</td></tr><tr><td>B03 store breakdown (excess minutes)</td><td class='neg'>−₹0.34</td></tr><tr><td>Refund-abuse ring (Hyderabad)</td><td class='neg'>−₹7.32</td></tr><tr><td>Normal refunds</td><td class='pos'>+₹0.16</td></tr><tr class="tot"><td>November CM per order</td><td>−₹69.92</td></tr></tbody></table>
+  <h3>Reproducibility</h3>
+  <p><code>pip install -r requirements.txt</code>, place the six CSVs in <code>data/raw/Kirana10_Round1_Dataset/</code>, then
+  <code>python src/clean.py && python src/part_a.py && python src/part_b.py && python src/charts.py && python src/build_report.py</code>.
+  The interactive dashboard: <code>streamlit run dashboard/app.py</code>.</p>
+</section>
+</body></html>
