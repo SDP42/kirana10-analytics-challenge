@@ -138,10 +138,11 @@ For each issue below we found it in the data, sized it in rupees, and fixed it i
 |---|---|---|---|---|
 | 1 | **Ingestion-retry duplicates** | Rows identical in every column, including order_id and timestamp | 2,886 rows · ₹12.1 lakh GMV over 8 months | `drop_duplicates()` on the full row |
 | 2 | **Test orders** | `QA*` customer IDs and lab store `S000`. 758 QA orders were at *real* stores, so filtering S000 alone is not enough | 2,532 rows · ₹11.0 lakh GMV | Removed from orders, customers and sign-up counts |
-| 3 | **Pune POS records money in paise** | GMV at P01–P03 jumps ~100× at exactly 15 Sep 2026 00:00 IST, with no overlap either side | 21,321 rows. Unfixed, November GMV reads ₹39.9 Cr, 11× reality | `gmv`, `discount`, `delivery_fee` ÷ 100 from that moment, at those three stores only |
+| 3 | **Pune POS records money in paise** | At P01–P03, at exactly 15 Sep 2026 00:00 IST, median GMV jumps from ₹389 to 34,580 (~89×; FEST50 also shrank baskets). The largest order before is 2,865.5 and the smallest after is 6,491, so the ranges never overlap | 21,321 rows. Unfixed, November GMV reads ₹39.9 Cr, 11× reality | `gmv`, `discount`, `delivery_fee` ÷ 100 from that moment, at those three stores only |
 | 4 | **Timestamps in UTC** | Every `*_ts_utc` column. Orders after 18:30 UTC on a month's last day belong to the next IST month | Up to ₹5 lakh moves across a month boundary | Converted to IST before any day, week or month logic; weeks start Monday |
 | 5 | **Cancelled orders counted as sales** | `status` column | ₹81 lakh GMV over 8 months, the largest gap | Kept for reconciliation; excluded from all sales, CM and customer metrics |
-| 6 | **Refunds live in a separate system** | Some orders have several refund rows | — | Summed per order and counted in the *order's* month, not the refund's |
+| 6 | **Refunds live in a separate system** | One row per refunded order, often paid after the order, sometimes in the next month | 16,761 refunds | Joined per order and counted in the *order's* month, not the refund's |
+| 7 | **Orders time-stamped before sign-up** | 6,476 orders are up to 22 hours earlier than the account's `signup_ts` | No effect on any metric | Documented only (see `docs/DATA_QUALITY.md`) |
 
 The cleaning steps must run in this order:
 
