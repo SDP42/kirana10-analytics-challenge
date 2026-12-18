@@ -116,7 +116,7 @@ answer_rows = [
     (
         "A10",
         "CAC google · meta · referral · influencer · cheapest · most expensive",
-        f"₹{a('A10', 'google')} · ₹{a('A10', 'meta')} · ₹{a('A10', 'CAC referral')} · ₹{a('A10', 'influencer (Rs)')} · "
+        f"₹{a('A10', 'google')} · ₹{a('A10', 'meta')} · ₹{a('A10', 'CAC referral')} · ₹{float(a('A10', 'influencer (Rs)')):,.2f} · "
         f"{a('A10', 'Cheapest')} · {a('A10', 'Most')}",
     ),
 ]
@@ -132,7 +132,7 @@ p1 = f"""
   Pune stores P01–P03 converted from paise to rupees from 15 Sep 2026 (new POS), every date in IST (UTC+5:30), weeks start Monday.
   A7 group = riders whose refund rate is &gt;5 standard deviations above the fleet, and the accounts with near-total (&gt;45% of basket)
   refunds on their deliveries. Those accounts are exactly every account created on 9 shared phones, so two independent signals agree.
-  Reproduce with <code>python src/clean.py && python src/part_a.py</code>.</p>
+  Reproduce with <code>python run_all.py</code> (or <code>python src/clean.py && python src/part_a.py</code>).</p>
 </section>
 """
 
@@ -443,7 +443,7 @@ p12 = f"""
   <tr><td>April CM per order</td><td>{sgn(M['bridge_apr']['start'])}</td></tr>{apr_rows}<tr class="tot"><td>November CM per order</td><td>{sgn(M['bridge_apr']['end'])}</td></tr></tbody></table>
   <h3>Reproducibility</h3>
   <p><code>pip install -r requirements.txt</code>, place the six CSVs in <code>data/raw/Kirana10_Round1_Dataset/</code>, then
-  <code>python src/clean.py && python src/part_a.py && python src/part_b.py && python src/charts.py && python src/build_report.py</code>.
+  <code>python run_all.py</code>, which runs clean, Part A, Part B, charts and this report in order.
   The interactive dashboard: <code>streamlit run dashboard/app.py</code>{f' (live: <a href="{DASH_LINK}">{DASH_LINK}</a>)' if DASH_LINK else ""}.
   Code: <a href="{CODE_LINK}">{CODE_LINK}</a>.</p>
 </section>
