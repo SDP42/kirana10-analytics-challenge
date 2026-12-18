@@ -90,7 +90,7 @@ METRICS["dashboard"] = {
     "total_dup_8m": float(-rec.less_duplicates.sum()), "total_test_8m": float(-rec.less_test_orders.sum()),
     "total_cancel_8m": float(-rec.less_cancelled.sum()),
     "raw_unfixed_nov": g("raw_unfixed_gmv", "2026-11"),
-    "paise_rows": int(pm.sum()),
+    "paise_rows": int((dedup.store_id.isin(C.PAISE_STORES) & (to_ist(dedup.order_ts_utc) >= pd.Timestamp(C.PAISE_FROM_IST))).sum()),
     "dash_growth": g("dashboard_gmv", "2026-11") / g("dashboard_gmv", "2026-04") - 1,
     "clean_gmv_growth": g("clean_delivered_gmv", "2026-11") / g("clean_delivered_gmv", "2026-04") - 1,
     "netrev_growth": g("net_revenue", "2026-11") / g("net_revenue", "2026-04") - 1,
@@ -164,21 +164,39 @@ fest = D[D.fest]
 pre_oct_buyers = set(D[D.order_ts_ist < "2026-10-01"].customer_id)
 fest_existing_share = fest.customer_id.isin(pre_oct_buyers).mean()
 
-# Incrementality: month-on-month customer retention (bought in t-1 -> buys in t)
+# Incrementality test 1: month-on-month buyer retention (bought in t-1 -> buys in t)
 buyers = D.groupby("order_month").customer_id.apply(set)
 ret = pd.Series({m: len(buyers[m] & buyers[p]) / len(buyers[p]) for p, m in zip(MONTHS[:-1], MONTHS[1:])})
 opc = D.groupby(["order_month", "customer_id"]).size().groupby("order_month").mean()
 base_ret = ret[["2026-06", "2026-07", "2026-08", "2026-09"]].mean()
-incr = {}
-for m, p in [("2026-10", "2026-09"), ("2026-11", "2026-10")]:
-    extra_cust = (ret[m] - base_ret) * len(buyers[p])
-    incr[m] = extra_cust * opc[m]
-fest_n = fest.groupby("order_month").size()
-incr_orders_nov = incr["2026-11"]
-basket_band = lambda df: ((df.gmv >= 299) & (df.gmv < 350)).mean()
+
+# Incrementality test 2: mature base (first order Apr-Jul). Spend per buyer is flat while
+# orders per buyer jump -> the coupon splits existing baskets, it does not add demand.
+first_ts = D.groupby("customer_id").order_ts_ist.min()
+mature = D[D.customer_id.map(first_ts) < "2026-08-01"]
+mb = mature.groupby("order_month").agg(orders=("order_id", "size"), buyers=("customer_id", "nunique"),
+                                        gmv=("gmv", "sum"), items=("items", "sum"))
+mb["orders_per_buyer"] = mb.orders / mb.buyers
+mb["gmv_per_buyer"] = mb.gmv / mb.buyers
+mb["items_per_buyer"] = mb["items"] / mb.buyers
+mb["gmv_per_order"] = mb.gmv / mb.orders
+save(mb, "fest_mature_base")
+pre = ["2026-06", "2026-07", "2026-08", "2026-09"]
+post = ["2026-10", "2026-11"]
+
+# Split orders: orders needed to carry Nov GMV at the Sep basket size vs actual orders
 sep = D[D.order_month == "2026-09"]
+split_orders_nov = len(nov) - nov.gmv.sum() / sep.gmv.mean()
+per_extra_order_cost = C.RIDER_BASE + C.RIDER_PER_MIN * nov.delivered_minutes.mean() + C.PACKAGING
+
+# Organic sign-ups (no spend) are the cleanest read of any FEST50 pull on new customers
+org = CUST[~CUST.is_qa & (CUST.acquisition_channel == "organic")].groupby("signup_month").size()
+org_lift = org[post].mean() - org["2026-09"]
+
+fest_n = fest.groupby("order_month").size()
+basket_band = lambda df: ((df.gmv >= 299) & (df.gmv < 350)).mean()
 fest_net_cost = lambda n: n * 150 * (1 - GW * nov.noncod.mean())
-non_incr_nov = fest_n["2026-11"] - incr_orders_nov
+REPLACEMENT_BUDGET = 1_000_000   # proposed cap for a targeted win-back / first-order offer
 METRICS["fest"] = {
     "orders_oct": int(fest_n["2026-10"]), "orders_nov": int(fest_n["2026-11"]),
     "share_of_orders_nov": float(nov.fest.mean()),
@@ -189,11 +207,21 @@ METRICS["fest"] = {
     "min_basket": float(fest.gmv.min()),
     "band_299_349_sep": float(basket_band(sep)), "band_299_349_fest": float(basket_band(fest)),
     "ret_base": float(base_ret), "ret_oct": float(ret["2026-10"]), "ret_nov": float(ret["2026-11"]),
-    "incr_orders_oct": float(incr["2026-10"]), "incr_orders_nov": float(incr_orders_nov),
-    "incr_share_nov": float(incr_orders_nov / fest_n["2026-11"]),
-    "new_buyers_sep": int((D.groupby("customer_id").order_ts_ist.min().dt.to_period("M").astype(str) == "2026-09").sum()),
-    "new_buyers_nov": int((D.groupby("customer_id").order_ts_ist.min().dt.to_period("M").astype(str) == "2026-11").sum()),
-    "subsidy_on_non_incremental_nov": float(fest_net_cost(non_incr_nov)),
+    "mature_gmv_per_buyer_pre": float(mb.loc[pre, "gmv"].sum() / mb.loc[pre, "buyers"].sum()),
+    "mature_gmv_per_buyer_post": float(mb.loc[post, "gmv"].sum() / mb.loc[post, "buyers"].sum()),
+    "mature_orders_per_buyer_pre": float(mb.loc[pre, "orders"].sum() / mb.loc[pre, "buyers"].sum()),
+    "mature_orders_per_buyer_post": float(mb.loc[post, "orders"].sum() / mb.loc[post, "buyers"].sum()),
+    "mature_gmv_per_order_pre": float(mb.loc[pre, "gmv"].sum() / mb.loc[pre, "orders"].sum()),
+    "mature_gmv_per_order_post": float(mb.loc[post, "gmv"].sum() / mb.loc[post, "orders"].sum()),
+    "split_orders_nov": float(split_orders_nov),
+    "split_order_handling_cost_nov": float(split_orders_nov * per_extra_order_cost),
+    "organic_signups_sep": int(org["2026-09"]), "organic_signups_octnov_avg": float(org[post].mean()),
+    "organic_lift_per_month": float(org_lift),
+    "new_buyers_sep": int((first_ts.dt.to_period("M").astype(str) == "2026-09").sum()),
+    "new_buyers_nov": int((first_ts.dt.to_period("M").astype(str) == "2026-11").sum()),
+    "fest_net_cost_nov": float(fest_net_cost(fest_n["2026-11"])),
+    "replacement_budget": REPLACEMENT_BUDGET,
+    "plan_saving_nov": float(fest_net_cost(fest_n["2026-11"]) - REPLACEMENT_BUDGET),
 }
 save(ret.rename("retention").to_frame().join(opc.rename("orders_per_buyer")), "retention_by_month")
 
@@ -295,8 +323,9 @@ su = c_ok.pivot_table(index="signup_month", columns="acquisition_channel", value
 cac = sp[paid] / su[paid]
 save(cac, "cac_by_month")
 save(sp, "spend_by_month")
-# 60-day value per acquired customer (Apr-Sep signups so every account has 60 days of data), ring excluded
-cc = c_ok[(c_ok.signup_ts_ist >= "2026-04-01") & (c_ok.signup_ts_ist < "2026-10-01")].copy()
+# 60-day value per acquired customer. Like-for-like cohort: Sep 2026 sign-ups - the first month in which
+# all five channels ran, and every account still has >= 60 days of history. Ring shown separately.
+cc = c_ok[c_ok.signup_month == "2026-09"].copy()
 dd = D.merge(cc[["customer_id", "signup_ts_ist"]], on="customer_id")
 dd = dd[(dd.order_ts_ist - dd.signup_ts_ist).dt.days < 60]
 v = dd.groupby("customer_id").agg(o60=("cm", "size"), cm60=("cm", "sum"), gmv60=("gmv", "sum"))
@@ -325,28 +354,27 @@ cm_nonfest_pre = float(sep.cm.mean())
 infl_nov = float(sp.loc["2026-11", "influencer"])
 ref_cac = float(cac.loc["2026-11", "referral"])
 inf_cac = float(cac.loc["2026-11", "influencer"])
+infl_signups_nov = float(su.loc["2026-11", "influencer"])
+mkt_saving = infl_nov - infl_signups_nov * ref_cac          # same sign-ups bought through referral
+ops_saving = -float(br.set_index("cause").loc[["Slower delivery, whole network (+min/order)"], "rs_per_month_at_nov_volume"].sum()) \
+    + b03_excess_rider
 plan = [
-    ("1. Replace blanket FEST50 with a targeted offer",
-     METRICS["fest"]["subsidy_on_non_incremental_nov"],
-     "FEST50 share of orders and discount Rs/order weekly; CM/order back above Rs 0 within 4 weeks; holdout group to measure true incrementality"),
-    ("2. Shut the Hyderabad refund ring and add refund controls",
-     -METRICS["refunds"]["ring_monthly_cm_oct_nov"],
-     "Refund rate H02/H03 back to ~3% (network level); item_missing refunds per rider; refunds Rs/order"),
-    ("3. Fix B03 operations (staff, slotting, promise 15 min until fixed)",
-     b03_excess_rider + 0.0,
-     "B03 weekly late share < 6%; avg minutes vs network; 30-day repeat of B03 first-time buyers"),
-    ("4. Move influencer budget into referral (with device checks)",
-     infl_nov - infl_nov / ref_cac * 0 ,
-     "CAC by channel monthly; signups per Rs 1 lakh; share of new accounts on already-seen devices"),
-    ("5. Finish the v5.0 rollout to all cities; do not roll back",
-     rollout_gain_nov * cm_nonfest_pre,
-     "City-level conversion 5.0 vs 4.9 during a staged rollout; orders/session daily"),
+    ("1. Replace blanket FEST50 with a capped, targeted offer", METRICS["fest"]["plan_saving_nov"],
+     "Discount Rs/order and FEST share weekly; GMV per buyer must hold (~Rs 950/month); 10% holdout cell to read true incrementality; CM/order > Rs 0 by week 4"),
+    ("2. Shut the Hyderabad refund ring; add refund controls", -METRICS["refunds"]["ring_monthly_cm_oct_nov"],
+     "H02/H03 refund rate back to network ~3%; item_missing refunds per rider per week; refund Rs per order"),
+    ("3. Finish the v5.0 rollout to every city (no rollback)", rollout_gain_nov * cm_nonfest_pre,
+     "Staged city rollout with 4.9 holdback; same-city conversion 5.0 vs 4.9 daily; orders/session"),
+    ("4. Move influencer budget to referral, with device checks", mkt_saving,
+     "CAC by channel monthly; sign-ups per Rs 1 lakh; share of new accounts on an already-seen device_id"),
+    ("5. Fix B03 and add picker capacity where minutes are rising", ops_saving,
+     "B03 weekly late share < 6%; network avg minutes back to 10.5; 30-day repeat of first-time buyers"),
 ]
 plan_df = pd.DataFrame(plan, columns=["action", "monthly_rs_impact", "how_measured"])
 save(plan_df.set_index("action"), "plan_90d")
 METRICS["plan"] = plan_df.values.tolist()
 METRICS["plan_extra"] = {"influencer_nov_spend": infl_nov, "referral_cac_nov": ref_cac, "influencer_cac_nov": inf_cac,
-                         "extra_signups_if_moved": infl_nov / ref_cac - infl_nov / inf_cac,
+                         "infl_signups_nov": infl_signups_nov, "ops_saving": ops_saving,
                          "rollout_orders": rollout_gain_nov, "cm_per_order_sep": cm_nonfest_pre}
 
 with open(TAB / "metrics.json", "w") as fh:
