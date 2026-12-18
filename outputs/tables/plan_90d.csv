@@ -1,0 +1,6 @@
+action,monthly_rs_impact,how_measured
+"1. Replace blanket FEST50 with a capped, targeted offer",6315616.916550043,Discount Rs/order and FEST share weekly; GMV per buyer must hold (~Rs 950/month); 10% holdout cell to read true incrementality; CM/order > Rs 0 by week 4
+2. Shut the Hyderabad refund ring; add refund controls,686667.5272299999,H02/H03 refund rate back to network ~3%; item_missing refunds per rider per week; refund Rs per order
+3. Finish the v5.0 rollout to every city (no rollback),536408.6383307383,Staged city rollout with 4.9 holdback; same-city conversion 5.0 vs 4.9 daily; orders/session
+"4. Move influencer budget to referral, with device checks",325427.89949348767,CAC by channel monthly; sign-ups per Rs 1 lakh; share of new accounts on an already-seen device_id
+5. Fix B03 and add picker capacity where minutes are rising,162048.06150643452,B03 weekly late share < 6%; network avg minutes back to 10.5; 30-day repeat of first-time buyers

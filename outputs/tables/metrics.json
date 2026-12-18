@@ -1,0 +1,277 @@
+{
+  "dashboard": {
+    "dash_gmv_apr": 20400902.24,
+    "dash_gmv_nov": 37021190.11,
+    "clean_gmv_apr": 19416703.06,
+    "clean_gmv_nov": 35266176.14,
+    "nov_gap": 1755013.9699999988,
+    "nov_dup": 198342.86,
+    "nov_test": 88548.54,
+    "nov_cancel": 1468122.57,
+    "total_gap_8m": 10416957.539999995,
+    "total_dup_8m": 1209044.43,
+    "total_test_8m": 1099553.8399999999,
+    "total_cancel_8m": 8108359.27,
+    "raw_unfixed_nov": 399422450.32,
+    "paise_rows": 21321,
+    "dash_growth": 0.8146839622324469,
+    "clean_gmv_growth": 0.8162803453821785,
+    "netrev_growth": 0.413068664725865,
+    "orders_growth": 0.9536776968313876,
+    "net_rev_apr": 18972923.34,
+    "net_rev_nov": 26810043.45,
+    "cm_apr": 1357309.4703199998,
+    "cm_sep": 1058516.63156,
+    "cm_nov": -6225377.67396,
+    "gmv_new_stores_nov": 4493985.39,
+    "dash_orders_nov": 93414.0,
+    "clean_orders_nov": 89033.0,
+    "dup_rows": 2886,
+    "share_loss_orders_nov": 0.7447687935933868
+  },
+  "bridge": {
+    "start": 18.12963093138766,
+    "end": -69.92213756652028,
+    "rows": [
+      [
+        "FEST50 coupon (Rs 150 flat)",
+        -82.16728462502668
+      ],
+      [
+        "Other coupons (SAVE30/WELCOME100)",
+        2.142183293162124
+      ],
+      [
+        "Smaller baskets (gross margin on GMV)",
+        -7.753830271625147
+      ],
+      [
+        "Delivery / small-cart fees",
+        -0.4867236798687115
+      ],
+      [
+        "Slower delivery, whole network (+min/order)",
+        -1.4808792353522096
+      ],
+      [
+        "B03 store breakdown (excess minutes)",
+        0.03868093424921905
+      ],
+      [
+        "Refund-abuse ring (Hyderabad)",
+        1.3710908045863208
+      ],
+      [
+        "Normal refunds",
+        0.28499428196715426
+      ]
+    ]
+  },
+  "bridge_apr": {
+    "start": 29.783846886684803,
+    "end": -69.92213756652028,
+    "rows": [
+      [
+        "FEST50 coupon (Rs 150 flat)",
+        -82.16728462502668
+      ],
+      [
+        "Other coupons (SAVE30/WELCOME100)",
+        -1.3495538556080524
+      ],
+      [
+        "Smaller baskets (gross margin on GMV)",
+        -6.757930637558594
+      ],
+      [
+        "Delivery / small-cart fees",
+        -0.4596307716751997
+      ],
+      [
+        "Slower delivery, whole network (+min/order)",
+        -1.4761517203578425
+      ],
+      [
+        "B03 store breakdown (excess minutes)",
+        -0.33882144210548826
+      ],
+      [
+        "Refund-abuse ring (Hyderabad)",
+        -7.317253490278886
+      ],
+      [
+        "Normal refunds",
+        0.16064208940566482
+      ]
+    ]
+  },
+  "fest": {
+    "orders_oct": 46773,
+    "orders_nov": 49504,
+    "share_of_orders_nov": 0.5560185549178395,
+    "discount_oct_nov": 14441458.819999998,
+    "discount_nov": 7425548.48,
+    "cm_per_fest_order": -120.50600440977595,
+    "cm_per_nonfest_order": -10.18933437881874,
+    "existing_share": 0.6730787207744321,
+    "min_basket": 299.0,
+    "band_299_349_sep": 0.1316240194567191,
+    "band_299_349_fest": 0.4559863726539049,
+    "ret_base": 0.6144517711369034,
+    "ret_oct": 0.6183932752466127,
+    "ret_nov": 0.6050414825646079,
+    "mature_gmv_per_buyer_pre": 989.9328615598002,
+    "mature_gmv_per_buyer_post": 959.5648872138778,
+    "mature_orders_per_buyer_pre": 2.3257433467217616,
+    "mature_orders_per_buyer_post": 2.551903785401541,
+    "mature_gmv_per_order_pre": 425.6414891845889,
+    "mature_gmv_per_order_post": 376.0192263921466,
+    "split_orders_nov": 7121.219219663311,
+    "split_order_handling_cost_nov": 393387.1938907335,
+    "organic_signups_sep": 3406,
+    "organic_signups_octnov_avg": 4870.0,
+    "organic_lift_per_month": 1464.0,
+    "new_buyers_sep": 8801,
+    "new_buyers_nov": 12685,
+    "fest_net_cost_nov": 7315616.916550043,
+    "replacement_budget": 1000000,
+    "plan_saving_nov": 6315616.916550043
+  },
+  "app": {
+    "conv_49": 10.22671296212581,
+    "conv_50": 7.73096865792051,
+    "within_city_pp": 0.7357119660928895,
+    "cities_better": 7,
+    "n_cities": 7,
+    "full_rollout_cities": [
+      "Jaipur",
+      "Lucknow",
+      "Pune"
+    ],
+    "rollback_orders_lost_per_month": 16539.658423648823,
+    "rollout_orders_gained_per_month": 29587.3997855113
+  },
+  "refunds": {
+    "ring_total": 2064098.22,
+    "ring_accounts": 126,
+    "ring_devices": 9,
+    "ring_riders": [
+      "RD1598",
+      "RD6214",
+      "RD8567",
+      "RD9255"
+    ],
+    "ring_reason_item_missing_share": 1.0,
+    "ring_share_of_all_refunds_since_aug": 0.6937006978589332,
+    "ring_refund_to_gmv": 0.6617011903146238,
+    "ring_orders_via_ring_riders": 0.843586075345732,
+    "ring_monthly_refunds_oct_nov": 683271.1000000001,
+    "ring_monthly_cm_oct_nov": -686667.5272299999,
+    "ring_first_signup": "2026-08-05",
+    "hyd_refund_rate_nov": 0.09811708319068813,
+    "rest_refund_rate_nov": 0.029222873112269575,
+    "rider_refund_rate_ring": 0.2825582568344598,
+    "rider_refund_rate_other": 0.02996030162998359,
+    "ring_signup_channels": {
+      "referral": 58,
+      "organic": 44,
+      "meta_ads": 24
+    }
+  },
+  "stores": {
+    "b03_late_nov": 0.6860090264345583,
+    "network_late_ex_b03_nov": 0.05735997486355331,
+    "b03_minutes_nov": 17.75886524822695,
+    "network_minutes_ex_b03_nov": 11.268226833156834,
+    "b03_pickers": 7,
+    "b03_orders_per_picker": 14.771428571428572,
+    "median_orders_per_picker": 9.039583333333333,
+    "b03_break_week": "2026-09-07",
+    "repeat_gap_pp": 13.224947499376826,
+    "b03_excess_rider_cost_nov": 30200.94054532125,
+    "b03_new_buyers_nov": 630,
+    "b03_late_first_nov": 437,
+    "stores_cm_range_ex_hyd_b03": [
+      -65.51134774373259,
+      -58.35107692015209
+    ],
+    "minutes_sep": 10.532901723015792,
+    "minutes_nov": 11.494367257084452,
+    "late_sep": 0.04944678518823006,
+    "late_nov": 0.07926274527422417
+  },
+  "marketing": {
+    "cac_oct": {
+      "google_ads": 224.82,
+      "meta_ads": 181.06,
+      "referral": 115.74,
+      "influencer": 3711.42
+    },
+    "cac_nov": {
+      "google_ads": 218.78,
+      "meta_ads": 175.88,
+      "referral": 114.9,
+      "influencer": 1311.32
+    },
+    "spend_nov": {
+      "google_ads": 650862.0,
+      "influencer": 356680.0,
+      "meta_ads": 424933.0,
+      "referral": 238183.0
+    },
+    "spend_total_nov": 1670657.93,
+    "influencer_spend_oct": 961257.68,
+    "influencer_signups_oct": 259,
+    "organic_share_signups": 0.404847255917249,
+    "orders_60d": {
+      "google_ads": 4.56,
+      "influencer": 4.47,
+      "meta_ads": 4.66,
+      "organic": 4.69,
+      "referral": 4.7
+    },
+    "cm_60d_ex_ring": {
+      "google_ads": -200.68,
+      "influencer": -184.37,
+      "meta_ads": -188.56,
+      "organic": -196.57,
+      "referral": -184.59
+    }
+  },
+  "plan": [
+    [
+      "1. Replace blanket FEST50 with a capped, targeted offer",
+      6315616.916550043,
+      "Discount Rs/order and FEST share weekly; GMV per buyer must hold (~Rs 950/month); 10% holdout cell to read true incrementality; CM/order > Rs 0 by week 4"
+    ],
+    [
+      "2. Shut the Hyderabad refund ring; add refund controls",
+      686667.5272299999,
+      "H02/H03 refund rate back to network ~3%; item_missing refunds per rider per week; refund Rs per order"
+    ],
+    [
+      "3. Finish the v5.0 rollout to every city (no rollback)",
+      536408.6383307383,
+      "Staged city rollout with 4.9 holdback; same-city conversion 5.0 vs 4.9 daily; orders/session"
+    ],
+    [
+      "4. Move influencer budget to referral, with device checks",
+      325427.89949348767,
+      "CAC by channel monthly; sign-ups per Rs 1 lakh; share of new accounts on an already-seen device_id"
+    ],
+    [
+      "5. Fix B03 and add picker capacity where minutes are rising",
+      162048.06150643452,
+      "B03 weekly late share < 6%; network avg minutes back to 10.5; 30-day repeat of first-time buyers"
+    ]
+  ],
+  "plan_extra": {
+    "influencer_nov_spend": 356680.05,
+    "referral_cac_nov": 114.89761215629522,
+    "influencer_cac_nov": 1311.323713235294,
+    "infl_signups_nov": 272.0,
+    "ops_saving": 162048.06150643452,
+    "rollout_orders": 29587.3997855113,
+    "cm_per_order_sep": 18.12963093138766
+  }
+}
