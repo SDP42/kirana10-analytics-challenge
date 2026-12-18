@@ -2,6 +2,8 @@
 
 Hack4Hack Analytics Challenge 2026, Round 1. Reproducible code for the Part A answer sheet, the Part B board report and an interactive dashboard.
 
+**Live dashboard:** https://kirana10-outliers.streamlit.app · **Report:** [report/Outliers_Round1.pdf](report/Outliers_Round1.pdf) · Team **Outliers** (6EC358)
+
 ## The answer in one paragraph
 
 GMV growth (+82% April to November) is real, and the BI dashboard overstates November by only 4.7% (it counts duplicates, test orders and cancelled orders). But contribution margin went from **+₹13.6 lakh in April to −₹62.3 lakh in November**. 93% of the September-to-November collapse (₹18.13 → −₹69.92 per order) is the **FEST50** coupon: ₹150 flat off a ₹299 minimum basket. It added no demand. Existing customers spent the same per month, but cut their baskets to just above ₹299 and ordered more often. Other findings: **app v5.0 is better** in every city (it only looks worse pooled, a Simpson's paradox); a **126-account refund ring** working with 4 Hyderabad riders took ₹20.6 lakh; store **B03** has been late on ~69% of orders since 7 Sep; influencer marketing costs 32× referral per sign-up. A five-action 90-day plan is worth about ₹79 lakh a month.
