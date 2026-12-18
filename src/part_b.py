@@ -274,6 +274,8 @@ METRICS["refunds"] = {
     "rest_refund_rate_nov": float(rm.loc["2026-11", "rest_refund_rate"]),
     "rider_refund_rate_ring": float(D[D.rider_id.isin(RING_RIDERS)].refund_amt.gt(0).mean()),
     "rider_refund_rate_other": float(D[~D.rider_id.isin(RING_RIDERS)].refund_amt.gt(0).mean()),
+    "ring_fest_discount_nov": float(nov[nov.ring & nov.fest].discount.sum()),
+    "ring_orders_nov": int(nov.ring.sum()),
     "ring_signup_channels": CUST[CUST.customer_id.isin(RING_ACCTS)].acquisition_channel.value_counts().to_dict(),
 }
 

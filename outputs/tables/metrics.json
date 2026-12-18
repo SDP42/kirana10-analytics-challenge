@@ -172,6 +172,8 @@
     "rest_refund_rate_nov": 0.029222873112269575,
     "rider_refund_rate_ring": 0.2825582568344598,
     "rider_refund_rate_other": 0.02996030162998359,
+    "ring_fest_discount_nov": 164250.0,
+    "ring_orders_nov": 1420,
     "ring_signup_channels": {
       "referral": 58,
       "organic": 44,
