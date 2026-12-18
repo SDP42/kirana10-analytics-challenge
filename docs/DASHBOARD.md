@@ -32,6 +32,43 @@ The dashboard is the interactive version of the board report. It answers the sam
 | **Marketing** | p.9 (Q5) | CAC by channel by month (log scale, since influencer is 10–30× the others), and channel quality for September sign-ups over their first 60 days | — |
 | **90-day plan** | p.10 (Q6) | The five actions ranked by monthly ₹ impact, with how each is measured | — |
 
+## Screenshots
+
+Captured from the app on 18 Dec 2026, with all cities selected unless noted.
+
+**Overview: headline KPIs and city filter**
+![Overview](images/00_overview.png)
+
+**Tab 1 · Trust the dashboard:** BI GMV vs clean GMV, reconciliation table, CM by month
+![Trust the dashboard](images/01_trust_the_dashboard.png)
+
+**Tab 2 · Margin bridge, September → November:** FEST50 is −₹82.17 of the −₹88.05 fall
+![Margin bridge Sep to Nov](images/02_margin_bridge_sep_nov.png)
+
+**Tab 2 · Margin bridge, April → November:** the refund ring becomes the #2 cause (−₹7.32)
+![Margin bridge Apr to Nov](images/02b_margin_bridge_apr_nov.png)
+
+**City filter, Hyderabad only:** every number recomputes; the ring costs −₹44.61 per order
+![Hyderabad only](images/02c_hyderabad_filter.png)
+
+**Tab 3 · FEST50:** same spend per buyer, more and smaller orders
+![FEST50](images/03_fest50.png)
+
+**Tab 4 · App v5.0:** pooled vs within-city conversion
+![App v5.0](images/04_app_v5.png)
+
+**Tab 5 · Refunds:** the ring's share of refunds by month
+![Refund ring](images/05_refund_ring.png)
+
+**Tab 6 · Stores:** B03's weekly late share and the store table
+![Stores](images/06_stores.png)
+
+**Tab 7 · Marketing:** CAC by channel and 60-day customer quality
+![Marketing](images/07_marketing.png)
+
+**Tab 8 · 90-day plan:** five actions ranked by monthly ₹ impact
+![90-day plan](images/08_90_day_plan.png)
+
 ## Things to try
 
 - **Margin bridge → From: Apr, To: Nov.** The Hyderabad ring becomes the second-biggest bar (−₹7.32 per order). Compare **Sep → Nov**, where FEST50 dominates and the ring looks small because it peaked in September–October.

@@ -465,6 +465,18 @@ The tests in [`tests/test_pipeline.py`](tests/test_pipeline.py) pin every Part A
 
 Tab-by-tab guide: [`docs/DASHBOARD.md`](docs/DASHBOARD.md).
 
+![Dashboard overview: November KPIs and the BI dashboard rebuilt against clean data](docs/images/00_overview.png)
+
+| Margin bridge, Sep → Nov | Margin bridge, Apr → Nov |
+|---|---|
+| ![Margin bridge Sep to Nov](docs/images/02_margin_bridge_sep_nov.png) | ![Margin bridge Apr to Nov](docs/images/02b_margin_bridge_apr_nov.png) |
+| **FEST50: same spend, smaller baskets** | **App v5.0: better in every city** |
+| ![FEST50 tab](docs/images/03_fest50.png) | ![App v5.0 tab](docs/images/04_app_v5.png) |
+| **Hyderabad refund ring** | **90-day plan** |
+| ![Refund ring tab](docs/images/05_refund_ring.png) | ![90-day plan tab](docs/images/08_90_day_plan.png) |
+
+More screenshots, one per tab, are in [`docs/DASHBOARD.md`](docs/DASHBOARD.md#screenshots).
+
 *The free Streamlit tier sleeps after a few idle days; the first visit wakes it in about 30 seconds.*
 
 ---
