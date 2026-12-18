@@ -2,7 +2,7 @@
 
 **Hack4Hack Analytics Challenge 2026 · Round 1 · Team Outliers (6EC358)**
 
-| | |
+| Deliverable | Link |
 |---|---|
 | Board report (PDF, 12 pages) | [`report/Outliers_Round1.pdf`](report/Outliers_Round1.pdf) |
 | Live interactive dashboard | https://kirana10-outliers.streamlit.app |
