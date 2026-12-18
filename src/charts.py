@@ -66,6 +66,7 @@ for i, v in enumerate(cm):
     ax.annotate(lakh(v), (i, v), xytext=(0, 3 if v >= 0 else -11), textcoords="offset points",
                 ha="center", fontsize=8, color=INK)
 ax.axhline(0, color=INK2, lw=0.8)
+ax.set_ylim(cm.min() * 1.25, cm.max() * 1.6)
 ax.yaxis.set_major_formatter(mt.FuncFormatter(lakh))
 ax.set_title("Monthly contribution margin (₹): +13.6 lakh in April, −62.3 lakh in November")
 save(fig, "02_total_cm")
