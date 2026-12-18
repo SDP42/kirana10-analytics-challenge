@@ -1,0 +1,7 @@
+step,rows
+orders: raw rows,498666
+orders: exact duplicate rows removed,2886
+orders: Pune POS rows converted paise -> rupees,21321
+orders: test rows (QA account or S000),2532
+orders: clean rows (all statuses),493248
+orders: clean delivered,473660
