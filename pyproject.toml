@@ -1,0 +1,24 @@
+[project]
+name = "kirana10-analytics-challenge"
+version = "1.0.0"
+description = "Hack4Hack Analytics Challenge 2026 Round 1: Kirana10 case (team Outliers)"
+requires-python = ">=3.10"
+
+[tool.black]
+line-length = 110
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# HTML report template: long lines are prose inside f-strings
+"src/build_report.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "clean"]
