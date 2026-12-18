@@ -14,9 +14,8 @@ import streamlit as st
 TAB = Path(__file__).resolve().parents[1] / "outputs" / "tables"
 BLUE, ORANGE, RED, GRAY, LIGHT = "#257de0", "#f47230", "#ec4647", "#8a8a8a", "#d9d9d9"
 COGS, GW, RIDER_BASE, RIDER_MIN, PACK = 0.76, 0.018, 32.0, 1.5, 6.0
-MONTH_NAME = {
-    f"2026-{m:02d}": n for m, n in zip(range(4, 12), ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"])
-}
+MONTH_LABELS = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"]
+MONTH_NAME = {f"2026-{m:02d}": n for m, n in zip(range(4, 12), MONTH_LABELS, strict=True)}
 
 st.set_page_config(page_title="Kirana10 · margin dashboard", layout="wide")
 
@@ -60,8 +59,12 @@ def bridge(df, m0, m1, b03="B03"):
     """Exact per-order CM bridge from aggregated sums (same algebra as src/part_b.py)."""
     a, b = df[df.order_month == m0], df[df.order_month == m1]
     Na, Nb = a.orders.sum(), b.orders.sum()
-    E = lambda x, col: x[col].sum() / (Na if x is a else Nb)
-    d = lambda col: E(b, col) - E(a, col)
+
+    def E(x, col):
+        return x[col].sum() / (Na if x is a else Nb)
+
+    def d(col):
+        return E(b, col) - E(a, col)
 
     def min_parts(x, N):
         nb = x[x.store_id != b03]
@@ -101,6 +104,7 @@ k = (
     .sum()
     .reindex(months)
 )
+cm_per_order = k.cm / k.orders
 c1, c2, c3, c4, c5 = st.columns(5)
 c1.metric(
     "Nov clean orders",
@@ -119,8 +123,8 @@ c3.metric(
 )
 c4.metric(
     "Nov CM per order",
-    f"₹{k.loc['2026-11', 'cm'] / k.loc['2026-11', 'orders']:.2f}",
-    f"{k.loc['2026-11', 'cm'] / k.loc['2026-11', 'orders'] - k.loc['2026-09', 'cm'] / k.loc['2026-09', 'orders']:+.2f} ₹ vs Sep",
+    f"₹{cm_per_order['2026-11']:.2f}",
+    f"{cm_per_order['2026-11'] - cm_per_order['2026-09']:+.2f} ₹ vs Sep",
     delta_color="normal",
 )
 c5.metric("Nov total CM", lakh(k.loc["2026-11", "cm"]))
@@ -142,7 +146,8 @@ tabs = st.tabs(
 with tabs[0]:
     st.subheader("BI dashboard vs clean data (all cities)")
     st.caption(
-        "The BI figure sums every row: duplicates, QA/lab test orders and cancelled orders. It matches the CEO's ₹2.04 Cr / ₹3.70 Cr exactly."
+        "The BI figure sums every row: duplicates, QA/lab test orders and cancelled orders. "
+        "It matches the CEO's ₹2.04 Cr / ₹3.70 Cr exactly."
     )
     x = [MONTH_NAME[m] for m in rec.index]
     fig = go.Figure()
@@ -205,7 +210,8 @@ with tabs[1]:
         use_container_width=True,
     )
     st.caption(
-        f"Bars add up exactly: {s0:.2f} + ({sum(r[1] for r in rows):+.2f}) = {s1:.2f}. Each cause carries its own 1.8% gateway effect."
+        f"Bars add up exactly: {s0:.2f} + ({sum(r[1] for r in rows):+.2f}) = {s1:.2f}. "
+        "Each cause carries its own 1.8% gateway effect."
     )
     st.dataframe(
         pd.DataFrame(rows, columns=["cause", "₹ per order"]).set_index("cause").style.format("{:+.2f}"),
@@ -235,6 +241,7 @@ with tabs[2]:
             ("orders_per_buyer", "Orders per buyer / month"),
             ("gmv_per_order", "Basket size (₹)"),
         ],
+        strict=True,
     ):
         fig = go.Figure(
             go.Bar(
@@ -375,7 +382,8 @@ with tabs[6]:
         base_layout(fig, 340, yaxis_type="log", yaxis_title="₹ (log scale)"), use_container_width=True
     )
     st.caption(
-        "Log scale because influencer CAC is 10–30× the others. Customer quality is flat across channels (Sep sign-ups, first 60 days):"
+        "Log scale because influencer CAC is 10–30× the others. "
+        "Customer quality is flat across channels (Sep sign-ups, first 60 days):"
     )
     st.dataframe(
         chan[
@@ -406,5 +414,6 @@ with tabs[7]:
     )
 
 st.caption(
-    "Source: github.com/SDP42/kirana10-analytics-challenge · aggregated tables only · fictional Hack4Hack dataset"
+    "Source: github.com/SDP42/kirana10-analytics-challenge · aggregated tables only · "
+    "fictional Hack4Hack dataset"
 )
