@@ -1,0 +1,27 @@
+question,item,answer
+A1,Clean delivered orders,"473,660"
+A2,Oct 2026 net revenue (Rs),"24,441,777"
+A3,CM/order Sep 2026 (Rs),18.13
+A3,CM/order Nov 2026 (Rs),-69.92
+A4,July cohort size,"7,297"
+A4,July cohort 30-day repeat %,71.50
+A5,30-day repeat % (late first order),58.52
+A5,30-day repeat % (on-time first order),71.75
+A6,Store with highest Nov late share,B03 (68.6%)
+A6,First week late share > 25% (Monday),2026-09-07
+A7,Rider IDs,"RD1598, RD6214, RD8567, RD9255"
+A7,Customer accounts in group,126
+A7,Total refunded to group (Rs),"2,064,098"
+A8,Conversion % v4.9,10.227
+A8,Conversion % v5.0,7.731
+A8,"Within-city diff (pp, 5.0-4.9, weighted by 5.0 sessions)",+0.736
+A8,Verdict,better
+A9,% FEST50 orders by existing customers,67.31
+A9,Existing users avg gmv Aug-Sep (Rs),432.09
+A9,Existing users avg gmv Oct-Nov (Rs),388.13
+A10,CAC google_ads (Rs),224.82
+A10,CAC meta_ads (Rs),181.06
+A10,CAC referral (Rs),115.74
+A10,CAC influencer (Rs),3711.42
+A10,Cheapest channel,referral
+A10,Most expensive channel,influencer
