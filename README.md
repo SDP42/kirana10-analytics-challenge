@@ -4,7 +4,7 @@
 
 | Deliverable | Link |
 |---|---|
-| Board report (PDF, 12 pages) | [`report/Outliers_Round1.pdf`](report/Outliers_Round1.pdf) |
+| Board report (PDF, 12 pages) | [`report/Outliers_Round1.pdf`](report/Outliers_Round1.pdf) · [Google Drive](https://drive.google.com/file/d/1Q_y3VdS1MC2YSHx5bpGGr6yTdKnUDImW/view?usp=sharing) |
 | Live interactive dashboard | https://kirana10-outliers.streamlit.app |
 | Code (this repository) | https://github.com/SDP42/kirana10-analytics-challenge |
 | Deeper documentation | [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/DATA_QUALITY.md`](docs/DATA_QUALITY.md) · [`docs/DASHBOARD.md`](docs/DASHBOARD.md) · [`SUBMISSION.md`](SUBMISSION.md) |

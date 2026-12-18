@@ -6,7 +6,7 @@ Submit from the **Submission** tab of the Hack4Hack team workspace by **Wed 30 D
 
 | Field | What to enter |
 |---|---|
-| PDF | [`report/Outliers_Round1.pdf`](report/Outliers_Round1.pdf) (12 pages, ~1.1 MB) |
+| PDF | [`report/Outliers_Round1.pdf`](report/Outliers_Round1.pdf) (12 pages, ~1.1 MB) · same file on [Google Drive](https://drive.google.com/file/d/1Q_y3VdS1MC2YSHx5bpGGr6yTdKnUDImW/view?usp=sharing) |
 | Code link | https://github.com/SDP42/kirana10-analytics-challenge |
 | Dashboard link (bonus, up to +5 marks) | https://kirana10-outliers.streamlit.app |
 
