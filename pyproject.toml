@@ -4,6 +4,9 @@ version = "1.0.0"
 description = "Hack4Hack Analytics Challenge 2026 Round 1: Kirana10 case (team Outliers)"
 requires-python = ">=3.10"
 
+[project.optional-dependencies]
+dev = ["pytest>=7", "black>=24", "ruff>=0.5"]
+
 [tool.black]
 line-length = 110
 target-version = ["py310"]
