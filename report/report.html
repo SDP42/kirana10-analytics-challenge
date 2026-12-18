@@ -36,7 +36,7 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
 <section class="page answer">
   <h1>Answer sheet</h1>
   <p class="meta"><b>Team name:</b> Outliers &nbsp;·&nbsp; <b>Team code:</b> 6EC358 &nbsp;·&nbsp;
-  <b>Code link:</b> github.com/SDP42/kirana10-analytics-challenge</p>
+  <b>Code link:</b> https://github.com/SDP42/kirana10-analytics-challenge &nbsp;·&nbsp; <b>Dashboard:</b> https://kirana10-outliers.streamlit.app</p>
   <table class="ans"><thead><tr><th>Q</th><th>What to give</th><th>Our answer</th></tr></thead><tbody>
   <tr><td><b>A1</b></td><td>Clean delivered orders (integer)</td><td class='v'>473,660</td></tr><tr><td><b>A2</b></td><td>October 2026 net revenue (₹)</td><td class='v'>₹24,441,777</td></tr><tr><td><b>A3</b></td><td>CM per order: Sep 2026 · Nov 2026 (₹)</td><td class='v'>₹18.13 · −₹69.92</td></tr><tr><td><b>A4</b></td><td>July cohort size · 30-day repeat %</td><td class='v'>7,297 · 71.50%</td></tr><tr><td><b>A5</b></td><td>Repeat % late first order · on-time first order</td><td class='v'>58.52% · 71.75%</td></tr><tr><td><b>A6</b></td><td>store_id · first week above 25% (Monday)</td><td class='v'>B03 · 2026-09-07</td></tr><tr><td><b>A7</b></td><td>rider_ids · accounts · ₹ refunded</td><td class='v'>RD1598, RD6214, RD8567, RD9255 · 126 · ₹2,064,098</td></tr><tr><td><b>A8</b></td><td>Conv % v4.9 · v5.0 · within-city diff (pp) · better/worse</td><td class='v'>10.227% · 7.731% · +0.736 pp · better</td></tr><tr><td><b>A9</b></td><td>% by existing customers · avg gmv Aug–Sep · Oct–Nov</td><td class='v'>67.31% · ₹432.09 · ₹388.13</td></tr><tr><td><b>A10</b></td><td>CAC google · meta · referral · influencer · cheapest · most expensive</td><td class='v'>₹224.82 · ₹181.06 · ₹115.74 · ₹3711.42 · referral · influencer</td></tr>
   </tbody></table>
@@ -285,6 +285,6 @@ code { font-family: Menlo, monospace; font-size: 8pt; background: #f2f2f2; paddi
   <h3>Reproducibility</h3>
   <p><code>pip install -r requirements.txt</code>, place the six CSVs in <code>data/raw/Kirana10_Round1_Dataset/</code>, then
   <code>python src/clean.py && python src/part_a.py && python src/part_b.py && python src/charts.py && python src/build_report.py</code>.
-  The interactive dashboard: <code>streamlit run dashboard/app.py</code>.</p>
+  The interactive dashboard: <code>streamlit run dashboard/app.py</code> (live: https://kirana10-outliers.streamlit.app).</p>
 </section>
 </body></html>
